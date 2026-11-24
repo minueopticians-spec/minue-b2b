@@ -633,6 +633,8 @@ const T = {
   mercado:{fr:"Marché",es:"Mercado",en:"Market",it:"Mercato"},
   pgCartera:{fr:"Portefeuille Minuë · à confirmer",es:"Cartera Minuë · por confirmar",en:"Minuë portfolio · to confirm",it:"Portafoglio Minuë · da confermare"},
   pgCarteraSub:{fr:"Clientes actuelles de Minuë : confirmez avec Minuë avant de les contacter",es:"Clientes actuales de Minuë: confirma con Minuë antes de contactar",en:"Current Minuë customers: check with Minuë before contacting",it:"Clienti attuali di Minuë: conferma con Minuë prima di contattare"},
+  pgActuales:{fr:"Clientes actuelles de Minuë",es:"Clientes actuales de Minuë",en:"Current Minuë customers",it:"Clienti attuali di Minuë"},
+  pgActualesSub:{fr:"Elles ont commandé cette année ou l'an dernier : à suivre pour le réassort et les nouveautés",es:"Compraron este año o el anterior: cuidarlas y proponer reposición y novedades",en:"Ordered this year or last: look after them and offer restocks and new styles",it:"Hanno ordinato quest'anno o l'anno scorso: seguirle per riassortimenti e novità"},
   pgGanados:{fr:"Clientes du showroom",es:"Clientes del showroom",en:"Showroom customers",it:"Clienti dello showroom"},
   pgGanadosSub:{fr:"Boutiques qui travaillent déjà avec vous",es:"Tiendas que ya trabajan con vosotros",en:"Shops already working with you",it:"Negozi che lavorano già con voi"},
   carteraAviso:{fr:"Cliente actuelle de Minuë. Parlez-en avec Minuë avant de la contacter.",es:"Cliente actual de Minuë. Habla con Minuë antes de contactarla.",en:"Current Minuë customer. Talk to Minuë before contacting.",it:"Cliente attuale di Minuë. Parlane con Minuë prima di contattarla."},
@@ -692,6 +694,22 @@ const T = {
   ordenarPor:{fr:"Trier :",es:"Ordenar:",en:"Sort:",it:"Ordina:"},
   ordTop:{fr:"Meilleures ventes",es:"Top ventas",en:"Best sellers",it:"Più venduti"},
   ordNuevo:{fr:"Nouveautés",es:"Novedades",en:"New in",it:"Novità"},
+  pAlta:{fr:"Élevée",es:"Alta",en:"High",it:"Alta"},
+  pMedia:{fr:"Moyenne",es:"Media",en:"Medium",it:"Media"},
+  pBaja:{fr:"Faible",es:"Baja",en:"Low",it:"Bassa"},
+  pMuyBaja:{fr:"Très faible",es:"Muy baja",en:"Very low",it:"Molto bassa"},
+  perfilEmpresa:{fr:"Société",es:"Empresa",en:"Company",it:"Azienda"},
+  perfilIncompleto:{fr:"Profil incomplet",es:"Perfil incompleto",en:"Incomplete profile",it:"Profilo incompleto"},
+  perfilSinEmpresa:{fr:"son lien d'invitation et ses commissions ne fonctionnent pas",es:"su enlace de invitación y sus comisiones no funcionan",en:"invite link and commissions won't work",it:"link di invito e commissioni non funzionano"},
+  perfilCompleto:{fr:"Profil complet",es:"Perfil completo",en:"Complete profile",it:"Profilo completo"},
+  errorGuardar:{fr:"Erreur d'enregistrement, réessayez",es:"No se pudo guardar, inténtalo de nuevo",en:"Could not save, please try again",it:"Impossibile salvare, riprova"},
+  perfilSinEmpresaAviso:{fr:"Votre compte n'a pas encore de société associée. Contactez Minuë pour l'activer.",es:"Tu cuenta aún no tiene empresa asignada. Escribe a Minuë para activarla.",en:"Your account has no company assigned yet. Contact Minuë to activate it.",it:"Il tuo account non ha ancora un'azienda assegnata. Contatta Minuë per attivarlo."},
+  annule:{fr:"Annulé",es:"Anulado",en:"Cancelled",it:"Annullato"},
+  nom:{fr:"Nom",es:"Nombre",en:"Name",it:"Nome"},
+  nomBoutique:{fr:"Nom de la boutique",es:"Nombre de la tienda",en:"Shop name",it:"Nome del negozio"},
+  reorder:{fr:"Recommander",es:"Repetir pedido",en:"Reorder",it:"Riordina"},
+  abrirFicha:{fr:"Ouvrir la fiche",es:"Abrir ficha",en:"Open card",it:"Apri scheda"},
+  probPedido:{fr:"Probabilité de commande",es:"Probabilidad de pedido",en:"Order likelihood",it:"Probabilità di ordine"},
   modifier:{fr:"Modifier",es:"Editar",en:"Edit",it:"Modifica"},
   carteraNoSeEnvia:{fr:"clientes du portefeuille Minuë non envoyées (réservé admin)",es:"clientas de la cartera Minuë no se envían (solo admin)",en:"Minuë portfolio customers not sent (admin only)",it:"clienti del portafoglio Minuë non inviate (solo admin)"},
   abrirInstagram:{fr:"Ouvrir la conversation Instagram",es:"Abrir conversación de Instagram",en:"Open Instagram conversation",it:"Apri conversazione Instagram"},
@@ -1417,7 +1435,7 @@ const SELL_TIPS = [
 
 /* Prospectos: datos estructurados guardados como etiquetas en note_admin: [ult:AAAA-MM] [ped:N] [carrito:AAAA-MM] */
 const ptag = (p, k) => { const m = String((p && p.noteAdmin) || "").match(new RegExp("\\[" + k + ":([^\\]]*)\\]")); return m ? m[1] : ""; };
-const pnote = s => String(s || "").replace(/\s*\[(?:ult|ped|carrito|cartera|interes|info|src):[^\]]*\]\s*/g, " ").replace(/^\s*·\s*/, "").trim();
+const pnote = s => String(s || "").replace(/\s*\[(?:ult|ped|carrito|cartera|actual|interes|info|src):[^\]]*\]\s*/g, " ").replace(/^\s*·\s*/, "").trim();
 /* Historial de notas del showroom en note_dist: líneas "[dd/mm/aa · Nombre] texto"; seguimiento como [seg:AAAA-MM-DD] */
 const dtag = (p, k) => { const m = String((p && p.noteDist) || "").match(new RegExp("\\[" + k + ":([^\\]]*)\\]")); return m ? m[1] : ""; };
 const setDtag = (txt, k, v) => { const base = String(txt || "").replace(new RegExp("\\s*\\[" + k + ":[^\\]]*\\]", "g"), "").trim(); return v ? ("[" + k + ":" + v + "] " + base).trim() : base; };
@@ -1428,6 +1446,7 @@ const PGROUP = p => {
   if (p.stage === "descartado") return "nocontactar";
   if (p.stage === "cliente") return "ganados";
   if (ptag(p, "cartera")) return "cartera";
+  if (ptag(p, "actual")) return "actuales";
   if (p.stage === "interesado" || ptag(p, "interes")) return "interes";
   if (p.stage === "contactado") return "info";
   const ms = monthsSince(ptag(p, "ult"));
@@ -1437,7 +1456,26 @@ const PGROUP = p => {
   if (ptag(p, "info")) return "info";
   return "porcontactar";
 };
-const PGROUPS = [["cartera","pgCartera","pgCarteraSub","#1f4e79"],["ganados","pgGanados","pgGanadosSub","#1d6e4e"],["inactivos","pgInactivos","pgInactivosSub","#c8902a"],["antiguos","pgAntiguos","pgAntiguosSub","#b0643c"],["interes","pgInteres","pgInteresSub","#8e44ad"],["info","pgInfo","pgInfoSub","#2980b9"],["porcontactar","pgPorContactar","pgPorContactarSub","#5f8a78"],["nocontactar","pgNoContactar","pgNoContactarSub","#9aa4a0"]];
+/* Probabilidad de pedido (0-100) a partir del contexto de la ficha: grupo, historial, carritos, prioridad,
+   actividad reciente del showroom y señales en las notas. Orientativa: sirve para ordenar y priorizar. */
+const PSCORE = p => {
+  const g = PGROUP(p), na = String(p.noteAdmin||""), nd = String(p.noteDist||""), txt = (na + " " + nd).toLowerCase();
+  const ped = +ptag(p,"ped") || 0, ms = monthsSince(ptag(p,"ult")), cm = monthsSince(ptag(p,"carrito"));
+  let s = {ganados:85, cartera:80, actuales:78, interes:45, inactivos:32, info:15, porcontactar:10, antiguos:14, nocontactar:2}[g] || 10;
+  if (g === "interes") { if (p.stage === "interesado") s += 12; if (cm != null && cm <= 6) s += 10; if (/instagram/.test(txt)) s += 4; }
+  if (g === "inactivos" || g === "antiguos" || g === "cartera") { s += ped >= 5 ? 18 : ped >= 3 ? 12 : ped === 2 ? 6 : 0; if (ms != null) s += ms <= 12 ? 8 : ms <= 24 ? 0 : -6; }
+  if (g === "porcontactar" && cm != null) s += 5;
+  const pr = (na.match(/Priori(?:t[ée]|dad|ty|tà)\s*(\d)/i) || [])[1]; if (pr) s += pr === "1" ? 8 : pr === "2" ? 3 : 0;
+  const logs = nd.split("\n").filter(l => /^\s*(\[seg:[^\]]*\]\s*)?\[\d\d\/\d\d\/\d\d/.test(l));
+  if (logs.length) { s += Math.min(8, logs.length * 3); const m = /\[(\d\d)\/(\d\d)\/(\d\d)/.exec(logs[0]); if (m) { const d = new Date(2000 + +m[3], +m[2] - 1, +m[1]); if ((Date.now() - d) / 864e5 <= 30) s += 5; } }
+  if (/le gust|encaj|quiere incorporar|interesad|pidi[óo] (la )?propuesta|lo miro/.test(txt)) s += 5;
+  if (/no (les |nos )?interesa|ya (tiene|dispone|trabaja)|no trabajan|no contactar|aparcad|exclusi/.test(txt)) s -= 18;
+  if (/primavera/.test(txt) && g !== "cartera") s -= 8;
+  if (/pago pendiente/.test(txt)) s -= 10;
+  return Math.max(3, Math.min(95, Math.round(s)));
+};
+const PSCORE_LABEL = v => v >= 60 ? ["pAlta","#1d6e4e"] : v >= 35 ? ["pMedia","#c8902a"] : v >= 15 ? ["pBaja","#b0643c"] : ["pMuyBaja","#9aa4a0"];
+const PGROUPS = [["cartera","pgCartera","pgCarteraSub","#1f4e79"],["ganados","pgGanados","pgGanadosSub","#1d6e4e"],["actuales","pgActuales","pgActualesSub","#1f6f8b"],["inactivos","pgInactivos","pgInactivosSub","#c8902a"],["antiguos","pgAntiguos","pgAntiguosSub","#b0643c"],["interes","pgInteres","pgInteresSub","#8e44ad"],["info","pgInfo","pgInfoSub","#2980b9"],["porcontactar","pgPorContactar","pgPorContactarSub","#5f8a78"],["nocontactar","pgNoContactar","pgNoContactarSub","#9aa4a0"]];
 
 const USERS_INIT = [
   {email:"hola@minueopticians.com",pw:"minue2026",demo:true,role:"admin",name:"Alejandro",co:"Minuë Opticians",lang:"es"},
@@ -1457,7 +1495,7 @@ const Badge = ({l, c}) => (
   </span>
 );
 const Btn = ({children, onClick, disabled, small, ghost, style}) => (
-  <button onClick={onClick} disabled={disabled} style={{padding:small?"7px 14px":"11px 22px",background:disabled?C.gr2:ghost?"transparent":C.dk,color:ghost?C.dk:C.bg,border:ghost?"1px solid "+C.ln:"none",fontSize:small?11:12,cursor:disabled?"default":"pointer",fontFamily:BD,fontWeight:500,borderRadius:3,...(style||{})}}>{children}</button>
+  <button onClick={onClick} disabled={disabled} style={{padding:small?"7px 14px":"11px 22px",background:disabled?C.gr2:ghost?"transparent":C.dk,color:ghost?C.dk:C.bg,border:ghost?"1px solid "+C.ln:"none",fontSize:small?11:12,cursor:disabled?"default":"pointer",fontFamily:BD,fontWeight:600,borderRadius:9,letterSpacing:.2,...(style||{})}}>{children}</button>
 );
 
 const Sec = ({title, sub, right, children}) => (
@@ -1867,14 +1905,17 @@ export default function App() {
     load();
   }, [dbReady, user?.email]);
 
-  const getNextOrderNumber = async () => { if (!dbReady) return "#MN-" + String(orders.length + 1).padStart(4, "0"); try { const {data} = await supabase.from("orders").select("order_number").order("created_at",{ascending:false}).limit(1); if (data && data.length > 0) { const num = parseInt(data[0].order_number.replace(/\D/g, "")) || 0; return "#MN-" + String(num + 1).padStart(4, "0"); } return "#MN-0001"; } catch(e) { return "#MN-" + String(orders.length + 1).padStart(4, "0"); } };
+  const mnMax = list => { let m = 0; (list||[]).forEach(n => { const x = String(n||"").match(/^#MN-(?:20\d\d-)?(\d{1,6})$/); if (x) m = Math.max(m, parseInt(x[1])); }); return m; };
+  const getNextOrderNumber = async () => { const local = mnMax(orders.map(o => o.id)); if (!dbReady) return "#MN-" + String(local + 1).padStart(4, "0"); try { const {data} = await supabase.from("orders").select("order_number"); const m = Math.max(local, mnMax((data||[]).map(r => r.order_number))); return "#MN-" + String(m + 1).padStart(4, "0"); } catch(e) { return "#MN-" + String(local + 1).padStart(4, "0"); } };
 
   const dbSaveOrder = async (order, lines) => {
     if (!dbReady) return;
     try {
-      const {data} = await supabase.from("orders").insert({order_number:order.id,client_name:order.client,distributor:order.dist,status:order.status,payment:order.pay,shipping_cost:order.shippingCost||0,carrier:order.carrier||"",track_number:order.track||"",track_url:order.trackUrl||"",notes_internal:order.notes||"",notes_client:order.clientNotes||"",total:order.total,items_count:order.items,commission:order.comm}).select().single();
-      if (data && lines) { await supabase.from("order_lines").insert(lines.map(l => ({order_id:data.id,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential"}))); }
-    } catch(e) { console.log("DB save order:", e); }
+      const {data, error:oErr} = await supabase.from("orders").insert({order_number:order.id,client_name:order.client,distributor:order.dist,status:order.status,payment:order.pay,shipping_cost:order.shippingCost||0,carrier:order.carrier||"",track_number:order.track||"",track_url:order.trackUrl||"",notes_internal:order.notes||"",notes_client:order.clientNotes||"",total:order.total,items_count:order.items,commission:order.comm}).select().single();
+      if (oErr) { toast("⚠ "+t("errorGuardar")+" ("+oErr.message+")", "error"); return; }
+      if (data) setOrders(p => p.map(o => o.id === order.id && !o.dbId ? {...o, dbId:data.id} : o));
+      if (data && lines) { const {error:lErr} = await supabase.from("order_lines").insert(lines.map(l => ({order_id:data.id,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential"}))); if (lErr) toast("⚠ "+t("errorGuardar")+" ("+lErr.message+")", "error"); }
+    } catch(e) { console.log("DB save order:", e); toast("⚠ "+t("errorGuardar"), "error"); }
   };
 
   const dbUpdateOrder = async (order) => {
@@ -1882,7 +1923,7 @@ export default function App() {
     try {
       const {error:upErr} = await supabase.from("orders").update({status:order.status,payment:order.pay,invoice_number:order.invoiceNumber||null,invoice_date:order.invoiceDate||null,tax_rate:(order.taxRate!=null ? order.taxRate : defaultTax(clients.find(c => c.name === order.client) || {})),track_number:order.track,carrier:order.carrier,track_url:order.trackUrl,notes_internal:order.notes,notes_client:order.clientNotes,total:order.total,items_count:order.items,shipping_cost:order.shippingCost,commission:order.comm,payment_method:order.payMethod||null,payment_link:order.paymentLink||null,payment_due_date:order.payDueDate||null,payment_reminder_days:order.payReminderDays||null,pay_split1_amount:order.paySplit1Amount||null,pay_split1_date:order.paySplit1Date||null,pay_split1_done:order.paySplit1Done||false,pay_split2_amount:order.paySplit2Amount||null,pay_split2_date:order.paySplit2Date||null,pay_split2_done:order.paySplit2Done,discount_type:order.discountType||null,discount_value:order.discountValue||0||false}).eq("id",order.dbId);
       if (upErr) { toast("⚠ "+(upErr.message||"Error al guardar"), "error"); return; }
-      if (order.lines && order.lines.length) { await supabase.from("order_lines").delete().eq("order_id",order.dbId); await supabase.from("order_lines").insert(order.lines.map(l => ({order_id:order.dbId,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential",qty_received:(l.qtyServed==null?l.qty:l.qtyServed),line_status:l.lineStatus||"complete"}))); }
+      if (order.lines && order.lines.length) { const {data:oldL} = await supabase.from("order_lines").select("*").eq("order_id",order.dbId); await supabase.from("order_lines").delete().eq("order_id",order.dbId); const {error:lErr} = await supabase.from("order_lines").insert(order.lines.map(l => ({order_id:order.dbId,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential",qty_received:(l.qtyServed==null?l.qty:l.qtyServed),line_status:l.lineStatus||"complete"}))); if (lErr) { if (oldL && oldL.length) await supabase.from("order_lines").insert(oldL.map(({id, ...r}) => r)); toast("⚠ "+t("errorGuardar")+" ("+lErr.message+")", "error"); } }
     } catch(e) { console.log("DB update order:", e); }
   };
 
@@ -2008,7 +2049,7 @@ export default function App() {
   };
   const dbSaveUser = async (u) => { if (!dbReady) return; try { const hpw = await hashPw(u.pw, u.email); await supabase.from("users").insert({email:u.email,password_hash:hpw,role:u.role,name:u.name,company:u.co,lang:LANG_DB(u.lang),comm_rate:u.commRate||0,active:u.active!==false,phone:u.phone||null,city:u.city||null,country:u.country||null,notes:withLangTag(u.notes,u.lang)||null}); } catch(e) { console.log('DB error:', e); } };
   const dbUpdateUser = async (u) => { if (!dbReady) return; try { const pwh = u.newPw ? await hashPw(u.newPw, u.origEmail||u.email) : u.pw; await supabase.from("users").update({name:u.name,company:u.co,password_hash:pwh,lang:LANG_DB(u.lang||"fr"),comm_rate:u.commRate,active:u.active!==false,phone:u.phone||null,city:u.city||null,country:u.country||null,notes:withLangTag(u.notes,u.lang||"fr")||null}).eq("email",u.origEmail||u.email); } catch(e) { console.log('DB error:', e); } };
-  const dbSaveClient = async (c) => { if (!dbReady) return null; try { const {data} = await supabase.from("clients").insert({name:c.name,contact:c.contact||null,city:c.city||null,country:c.country||"FR",channel:c.channel||"Direct",status:c.status||"prospect",company_email:c.companyEmail||null,phone:c.phone||null,notes:c.notes||null}).select().single(); return data?.id || null; } catch(e) { console.log('DB error:', e); return null; } };
+  const dbSaveClient = async (c) => { if (!dbReady) return null; try { const {data, error} = await supabase.from("clients").insert({name:c.name,contact:c.contact||null,city:c.city||null,country:c.country||"FR",channel:c.channel||"Direct",status:c.status||"prospect",company_email:c.companyEmail||null,phone:c.phone||null,notes:c.notes||null,company_name:c.companyName||null,tax_id:c.taxId||null,address:c.address||null,postal_code:c.postalCode||null,shipping_address:c.shippingAddress||null,shipping_city:c.shippingCity||null,shipping_postal:c.shippingPostal||null,shipping_country:c.shippingCountry||null}).select().single(); if (error) { toast("⚠ "+t("errorGuardar")+" ("+error.message+")", "error"); return null; } if (data?.id && c.id && c.id !== data.id) setClients(p => p.map(x => x.id === c.id ? {...x, id:data.id} : x)); return data?.id || null; } catch(e) { console.log('DB error:', e); return null; } };
   const dbUpdateClient = async (c) => {
     if (!dbReady) return;
     const fields = {name:c.name,contact:c.contact,city:c.city,country:c.country,phone:c.phone||null,company_email:c.companyEmail||null,company_name:c.companyName||null,tax_id:c.taxId||null,address:c.address||null,postal_code:c.postalCode||null,bank_holder:c.bankHolder||null,iban:c.iban||null,bic:c.bic||null,shipping_address:c.shippingAddress||null,shipping_city:c.shippingCity||null,shipping_postal:c.shippingPostal||null,shipping_country:c.shippingCountry||null,custom_price:c.customPrice||0,price_essential:c.priceEssential||0,price_icons:c.priceIcons||0,price_acetato:c.priceAcetato||0,early_pay:!!c.earlyPay,status:c.status,notes:c.notes,channel:c.channel};
@@ -2157,7 +2198,7 @@ export default function App() {
 
   /* Distributor clients */
   const distCo = user ? (user.co||"") : "";
-  const isMyChannel = (ch) => { if (!ch || !distCo) return false; const a = ch.toLowerCase().trim(); const b = distCo.toLowerCase().trim(); const bClean = b.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); const aClean = a.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); return a === b || aClean === bClean || b.includes(aClean) || a.includes(bClean); };
+  const isMyChannel = (ch) => { if (!ch || !distCo) return false; const a = ch.toLowerCase().trim(); const b = distCo.toLowerCase().trim(); const bClean = b.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); const aClean = a.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); return a === b || aClean === bClean; };
   const distClients = clients.filter(c => isMyChannel(c.channel));
   const distLabel = distCo.replace(/ Showroom$/i,"").trim() || "Direct";
   // Equipo de un showroom: usuario distributor con [equipo] en notas. Ve clientes/pedidos del showroom, sin comisiones ni condiciones.
@@ -2183,13 +2224,11 @@ export default function App() {
   const edLines = ed.lines || [];
   const edQty = edLines.reduce((s, l) => s + l.qty, 0);
   const genOrderNumber = () => {
-    const yr = new Date().getFullYear();
-    let maxN = 0;
-    orders.forEach(o => { const m = String(o.id||"").match(/(\d{1,5})\s*$/); if (m) maxN = Math.max(maxN, parseInt(m[1])); });
-    return "#MN-"+yr+"-"+String(maxN+1).padStart(4,"0");
+    return "#MN-"+String(mnMax(orders.map(o => o.id))+1).padStart(4,"0");
   };
   const edCp = (modal === "newOrd" && clients.find(c => c.name === ed.client)) ? clients.find(c => c.name === ed.client).customPrice || 0 : 0;
   const edUp = getPrice(edQty || 1, edCp);
+  const manPrice = (l, clName) => { const _cl = clients.find(c => c.name === clName) || {}; const pr = products.find(x => x.sku && x.sku === l.sku) || {}; return l.col === "Acetato" ? (_cl.priceAcetato > 0 ? _cl.priceAcetato : (pr.fixedPrice > 0 ? pr.fixedPrice : ACETATO_PRICE)) : (pr.fixedPrice > 0 ? pr.fixedPrice : (l.col === "Icons" && _cl.priceIcons > 0 ? _cl.priceIcons : (l.col !== "Icons" && _cl.priceEssential > 0 ? _cl.priceEssential : edUp))); };
   const edTotal = edQty * edUp;
 
   /* Cart actions */
@@ -2203,6 +2242,7 @@ export default function App() {
 
   /* Place order */
   const doOrder = async () => {
+    if (user?.role === "distributor" && !user.co) { toast("⚠ "+t("perfilSinEmpresaAviso"), "error"); return; }
     const lines = cartEntries.map(([id, q]) => {
       const p = products.find(x => String(x.id) === String(id));
       if (!p) return null;
@@ -2326,7 +2366,7 @@ export default function App() {
     if (!found) { setLoginErr(t("errLogin")); return; }
     if (found.active === false) { setLoginErr(t("cuentaPendiente")); return; }
     setLoginErr("");
-    if (found.pw.length !== 64 && dbReady) { supabase.from("users").update({password_hash: hashed}).eq("email", found.email); found.pw = hashed; }
+    if (found.pw.length !== 64 && dbReady) { supabase.from("users").update({password_hash: hashed}).eq("email", found.email).then(() => {}); found.pw = hashed; }
     setUser(found); try { localStorage.setItem("minue_session", JSON.stringify({user:found,ts:Date.now()})); } catch(e) { console.log('DB error:', e); }
     let lg = found.lang || "fr";
     if (isTeamUser(found) && dbReady) { try { const {data:ld} = await supabase.from("users").select("lang,notes").eq("role","distributor").eq("company", found.co); const lead = (ld||[]).find(r => !/\[equipo\]/i.test(r.notes||"")); if (lead) lg = langOf(lead); } catch(e) {} }
@@ -2739,7 +2779,7 @@ export default function App() {
                 ...productAlerts.filter(a => a.client_email === user.email).map(a => products.find(p => p.id === a.product_id)).filter(p => p && p.stock > 0).slice(0,3).map(p => ({id:"back-"+p.id,type:"promo",text:"📦 "+t("notifRepuesto")+" "+p.model+" "+p.color,go:"d-cat",cq:p.model}))
               ]
               : [
-                ...conversations.filter(c => (c.clientEmail === user.email || c.clientCompany === user.co) && c.messages.some(m => m.from !== user.email && !m.read)).slice(0,3).map(c => ({id:"msg-"+c.id,type:"task",text:"💬 "+t("equipoMinue")+": "+c.subject,go:"c-msg",time:c.updatedAt,conv:c.id})),
+                ...conversations.filter(c => (c.clientEmail === user.email || (!!user.co && c.clientCompany === user.co)) && c.messages.some(m => m.from !== user.email && !m.read)).slice(0,3).map(c => ({id:"msg-"+c.id,type:"task",text:"💬 "+t("equipoMinue")+": "+c.subject,go:"c-msg",time:c.updatedAt,conv:c.id})),
                 ...myOrders.filter(o => o.payMethod && o.pay !== "paid").slice(0,3).map(o => ({id:"pay-"+o.id,type:"task",text:t("notifPagoPendiente")+" "+o.id+" — "+fmt(o.total)+"€",go:"c-ord",ord:o.id})),
                 ...myOrders.filter(o => o.status === "shipped").slice(0,3).map(o => ({id:"ship-"+o.id,type:"order",text:t("notifEnviado").replace("%id",o.id),go:"c-ord",ord:o.id})),
                 ...myOrders.filter(o => o.status === "preparing").slice(0,3).map(o => ({id:"prep-"+o.id,type:"order",text:t("notifEnPrepa").replace("%id",o.id),go:"c-ord",ord:o.id})),
@@ -3667,7 +3707,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 </div>
               ))}
             </div>
-            <Btn onClick={() => { if(ed.name){const fromCart = ed._fromCart; const nc = {...ed, id: Date.now(), orders:0, total:0, status:"prospect", channel: role==="distributor"?distLabel:"Direct", customPrice:0, earlyPay:false}; delete nc._fromCart; setClients(p => [...p, nc]); dbSaveClient(nc); if(fromCart && role==="distributor"){ setCartCl(nc.name); } toast(t("clienteCreado")); setModal(null);} }} style={{width:"100%",marginTop:8}}>{t("enregistrer")}</Btn>
+            <Btn onClick={() => { if (role === "distributor" && !user.co) { toast("⚠ "+t("perfilSinEmpresaAviso"), "error"); return; } if(ed.name){const fromCart = ed._fromCart; const nc = {...ed, id: Date.now(), orders:0, total:0, status:"prospect", channel: role==="distributor"?distLabel:"Direct", customPrice:0, earlyPay:false}; delete nc._fromCart; setClients(p => [...p, nc]); dbSaveClient(nc); if(fromCart && role==="distributor"){ setCartCl(nc.name); } toast(t("clienteCreado")); setModal(null);} }} style={{width:"100%",marginTop:8}}>{t("enregistrer")}</Btn>
           </>}
 
           {/* EDIT STOCK */}
@@ -3971,7 +4011,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {edLines.length > 0 && <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:4,overflow:"hidden"}}>
                 {edLines.map((l, i) => {
                   const isAcetato = l.col === "Acetato";
-                  const linePrice = isAcetato ? 27.90 : edUp;
+                  const linePrice = manPrice(l, ed.client);
                   return <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"8px 12px",borderBottom:"1px solid "+C.bg2,fontSize:12,fontFamily:BD,flexWrap:"wrap"}}>
                     <span style={{fontWeight:600,color:C.dk,flex:"1 1 120px"}}>{l.model}</span>
                     <span style={{color:C.gr,fontSize:11}}>{l.color}{isAcetato && <span style={{marginLeft:4,fontSize:10,padding:"1px 5px",background:"#e8d5c0",color:"#7a5c3a",borderRadius:2}}>Acetato</span>}</span>
@@ -4033,7 +4073,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
 
             {/* SUMMARY + ACTIONS */}
             {(() => {
-              const subtotal = edLines.reduce((s,l) => s + ((l.col === "Acetato" ? 27.90 : edUp) * l.qty), 0);
+              const subtotal = edLines.reduce((s,l) => s + (manPrice(l, ed.client) * l.qty), 0);
               const disc = ed.discountType === "pct" ? subtotal * ((ed.discount||0)/100) : ed.discountType === "abs" ? (ed.discount||0) : 0;
               const finalT = Math.max(0, subtotal - disc);
               return <>
@@ -4061,12 +4101,12 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                     clientName = newCl.name;
                     if (dbReady) { try { const {data} = await supabase.from("clients").insert({name:newCl.name, contact:newCl.contact, city:newCl.city, country:newCl.country, channel:newCl.channel, status:"prospect", phone:newCl.phone, company_email:newCl.companyEmail}).select().single(); if(data?.id) setClients(p => p.map(c => c.id === tempId ? {...c, id: data.id} : c)); } catch(e){ console.log("DB error:", e); } }
                   }
-                  const lns = edLines.map(l => ({...l, price: l.col === "Acetato" ? 27.90 : edUp}));
+                  const lns = edLines.map(l => ({...l, price: manPrice(l, ed._newClient ? "" : clientName)}));
                   const orderId = genOrderNumber();
                   const newOrder = {id:orderId, client:clientName, dist:ed.dist||"Direct", date:new Date().toLocaleDateString("fr-FR"), items:edQty, total:finalT, comm:ed.dist!=="Direct"&&ed.dist!=="Faire"?finalT*distRate(ed.dist):0, status:"confirmed", pay:"pending", track:"", lines:lns, clientNotes: ed.clientNotes||"", shippingOverride: ed.shippingOverride||"", preferredDate: ed.preferredDate||"", payMethod: ed.payMethod||"", discountType: ed.discountType||"none", discount: ed.discount||0, discountReason: ed.discountReason||"", subtotal};
                   setOrders(p => [newOrder, ...p]);
                   logOrderChange(orderId, "Pedido creado por "+role, "Cliente: "+clientName+" · "+edQty+" uds · "+fmt(finalT)+" €"+(ed.discountType!=="none"?" · Descuento "+(ed.discountType==="pct"?ed.discount+"%":fmt(ed.discount)+"€"):""));
-                  if (dbReady) { try { const {data:co} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:ed.dist||"Direct", total:finalT, items_count:edQty, status:"confirmed", payment_status:"pending", client_notes:ed.clientNotes||"", preferred_date:ed.preferredDate||null, payment_method:ed.payMethod||null}).select().single(); if(co) { for (const l of lns) { await supabase.from("order_lines").insert({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}); } } } catch(e){} }
+                  if (dbReady) { try { const {data:co, error:oErr} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:ed.dist||"Direct", total:finalT, items_count:edQty, commission:newOrder.comm||0, status:"confirmed", payment:"pending", notes_client:[ed.clientNotes||"", ed.preferredDate?"Fecha preferida: "+ed.preferredDate:""].filter(Boolean).join(" · ")||null, payment_method:ed.payMethod||null}).select().single(); if (oErr) { toast("⚠ "+oErr.message, "error"); } if(co) { setOrders(p => p.map(o => o.id === orderId ? {...o, dbId:co.id} : o)); const {error:lErr} = await supabase.from("order_lines").insert(lns.map(l => ({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}))); if (lErr) toast("⚠ "+lErr.message, "error"); } } catch(e){ toast("⚠ "+(e?.message||e), "error"); } }
                   setModal(null);
                 }} style={{width:"100%"}}>✓ Crear pedido ({edQty} uds · {fmt(finalT)} €)</Btn>
               </>;
@@ -4226,7 +4266,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               const newOrder = {id:orderId, client:clientName, dist:"Faire", date:new Date(ed.faireDate).toLocaleDateString("fr-FR"), items:totalUnits, total:net, totalBruto:subtotalBruto, faireCommission:commPct, faireCommAmount:commAmount, faireRef:ed.faireRef, fairePromoType:ed.fairePromoType||"none", fairePromo:ed.fairePromo||0, fairePromoCode:ed.fairePromoCode||"", fairePromoDisc:promoDisc, comm:0, status:"confirmed", pay:"paid", payMethod:"faire", track:"", lines:lns, clientNotes:[ed.clientNotes||"", promoNote].filter(Boolean).join(" · "), isFaire:true};
               setOrders(p => [newOrder, ...p]);
               logOrderChange(orderId, "Pedido Faire importado", "Ref: "+ed.faireRef+" · Bruto: "+fmt(subtotalBruto)+" €"+(promoDisc>0?" · Promo: -"+fmt(promoDisc)+" €":"")+" · Comisión: "+commPct+"% · NETO: "+fmt(net)+" €");
-              if (dbReady) { try { const {data:co} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:"Faire", total:net, items_count:totalUnits, status:"confirmed", payment_status:"paid", payment_method:"faire", client_notes:[ed.clientNotes||"", promoNote].filter(Boolean).join(" · "), faire_ref:ed.faireRef, faire_commission:commPct, total_bruto:subtotalBruto}).select().single(); if(co) { for (const l of lns) { await supabase.from("order_lines").insert({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}); } } } catch(e){} }
+              if (dbReady) { try { const {data:co, error:oErr} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:"Faire", total:net, items_count:totalUnits, commission:0, status:"confirmed", payment:"paid", payment_method:"faire", notes_client:[ed.clientNotes||"", promoNote].filter(Boolean).join(" · ")||null, faire_ref:ed.faireRef, faire_commission:commPct, total_bruto:subtotalBruto}).select().single(); if (oErr) { toast("⚠ "+oErr.message, "error"); } if(co) { setOrders(p => p.map(o => o.id === orderId ? {...o, dbId:co.id} : o)); const {error:lErr} = await supabase.from("order_lines").insert(lns.map(l => ({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}))); if (lErr) toast("⚠ "+lErr.message, "error"); } } catch(e){ toast("⚠ "+(e?.message||e), "error"); } }
               setModal(null);
             }} style={{width:"100%",background:"#000",borderColor:"#000",color:"#fff"}}>
               <span style={{display:"inline-flex",alignItems:"center",gap:8}}>
@@ -4714,7 +4754,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 if ((orig.payMethod||"") !== (ed.payMethod||"")) changes.push("Método pago: "+(orig.payMethod||"—")+" → "+(ed.payMethod||"—"));
                 const updates = {pay:ed.pay,payMethod:ed.payMethod,paymentLink:ed.paymentLink||"",payDueDate:ed.payDueDate||"",payReminderDays:ed.payReminderDays||7,paySplit1Amount:ed.paySplit1Amount||0,paySplit1Date:ed.paySplit1Date||"",paySplit1Done:ed.paySplit1Done||false,paySplit2Amount:ed.paySplit2Amount||0,paySplit2Date:ed.paySplit2Date||"",paySplit2Done:ed.paySplit2Done||false}; 
                 setOrders(p => p.map(o => o.id === ed.id ? {...o, ...updates} : o)); 
-                if(dbReady && ed.dbId) { supabase.from("orders").update({payment:ed.pay,payment_method:ed.payMethod||null,payment_link:ed.paymentLink||null,payment_due_date:ed.payDueDate||null}).eq("id", ed.dbId); } 
+                if(dbReady && ed.dbId) { supabase.from("orders").update({payment:ed.pay,payment_method:ed.payMethod||null,payment_link:ed.paymentLink||null,payment_due_date:ed.payDueDate||null}).eq("id", ed.dbId).then(({error}) => { if (error) toast("⚠ "+error.message, "error"); }); } 
                 if (changes.length > 0) logOrderChange(ed.id, "Cambio en pago", changes.join(" · "));
                 setModal(null); 
               }} style={{width:"100%",marginTop:12,padding:"10px 0",background:C.dk,color:C.bg,border:"none",borderRadius:4,fontSize:12,fontFamily:BD,cursor:"pointer",fontWeight:600}}>💾 Guardar pago</button>
@@ -6934,7 +6974,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       {/* TARIFS DISTRIBUTOR */}
       {(view === "c-msg" || view === "d-msg") && <Sec title={view === "d-msg" ? "🤝 "+t("canalMarca") : "💬 "+t("atencionCliente")} sub={view === "d-msg" ? t("canalMarcaSub") : undefined}>
         {(() => {
-          const myConvs = conversations.filter(c => c.clientEmail === user.email || c.clientCompany === user.co);
+          const myConvs = conversations.filter(c => c.clientEmail === user.email || (!!user.co && c.clientCompany === user.co));
           if (activeConv) {
             const conv = myConvs.find(c => c.id === activeConv) || (activeConv === "new" ? {id:"new", subject:"", topic:"otro", orderRef:"", status:"open", messages:[]} : null);
             if (!conv) { setActiveConv(null); return null; }
@@ -6979,8 +7019,8 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   if (dbReady) {
                     try {
                       const {data:cv} = await supabase.from("conversations").insert({client_email:user.email,client_name:user.name,client_company:user.co,subject,topic,order_ref:orderRef||null,status:"open"}).select().single();
-                      if (cv) await supabase.from("messages").insert({conversation_id:cv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:body});
-                    } catch(e) { console.log("msg save:", e); }
+                      if (cv) { setConversations(p => p.map(x => x.id === newConvObj.id ? {...x, id:cv.id} : x)); const {error:mErr} = await supabase.from("messages").insert({conversation_id:cv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:body}); if (mErr) toast("⚠ "+mErr.message, "error"); } else toast("⚠ "+t("errorGuardar"), "error");
+                    } catch(e) { console.log("msg save:", e); toast("⚠ "+t("errorGuardar"), "error"); }
                   }
                   setActiveConv(null);
                 }} style={{padding:"10px 20px",background:C.dk,color:C.bg,border:"none",borderRadius:5,fontSize:12,fontFamily:BD,fontWeight:600,cursor:"pointer"}}>{t("enviar")} →</button>
@@ -7033,7 +7073,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {myConvs.map(c => {
                 const lastMsg = c.messages[c.messages.length-1];
                 const unread = c.messages.filter(m => m.from !== user.email && !m.read).length;
-                return <div key={c.id} onClick={() => { setActiveConv(c.id); if (unread > 0 && dbReady) { try { supabase.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",c.id).neq("sender_email",user.email).is("read_at",null); } catch(e){} setConversations(p => p.map(x => x.id === c.id ? {...x, messages:x.messages.map(m => ({...m, read:true}))} : x)); } }} style={{padding:"14px 16px",background:unread > 0 ? "#fff8e6" : C.wh,border:"1px solid "+(unread > 0 ? "#f0a020"+"40" : C.ln),borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",gap:12}}>
+                return <div key={c.id} onClick={() => { setActiveConv(c.id); if (unread > 0 && dbReady) { try { supabase.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",c.id).neq("sender_email",user.email).is("read_at",null).then(() => {}); } catch(e){} setConversations(p => p.map(x => x.id === c.id ? {...x, messages:x.messages.map(m => ({...m, read:true}))} : x)); } }} style={{padding:"14px 16px",background:unread > 0 ? "#fff8e6" : C.wh,border:"1px solid "+(unread > 0 ? "#f0a020"+"40" : C.ln),borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",gap:12}}>
                   <div style={{width:36,height:36,borderRadius:18,background:unread > 0 ? "#f0a020"+"20" : C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>{c.topic === "pedido" ? "📦" : c.topic === "producto" ? "🕶" : c.topic === "facturacion" ? "💼" : c.topic === "devolucion" ? "↩️" : c.topic === "comercial" ? "🤝" : "💬"}</div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
@@ -7123,7 +7163,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {filtered.map(c => {
                 const lastMsg = c.messages[c.messages.length-1];
                 const unread = c.messages.filter(m => (m.fromRole !== "admin" && m.fromRole !== "team") && !m.read).length;
-                return <div key={c.id} onClick={() => { setActiveConv(c.id); if (unread > 0 && dbReady) { try { supabase.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",c.id).neq("sender_email",user.email).is("read_at",null); } catch(e){} setConversations(p => p.map(x => x.id === c.id ? {...x, messages:x.messages.map(m => ({...m, read:true}))} : x)); } }} style={{padding:"14px 16px",background:unread > 0 ? "#fff8e6" : C.wh,border:"1px solid "+(unread > 0 ? "#f0a020"+"40" : C.ln),borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",gap:12}}>
+                return <div key={c.id} onClick={() => { setActiveConv(c.id); if (unread > 0 && dbReady) { try { supabase.from("messages").update({read_at:new Date().toISOString()}).eq("conversation_id",c.id).neq("sender_email",user.email).is("read_at",null).then(() => {}); } catch(e){} setConversations(p => p.map(x => x.id === c.id ? {...x, messages:x.messages.map(m => ({...m, read:true}))} : x)); } }} style={{padding:"14px 16px",background:unread > 0 ? "#fff8e6" : C.wh,border:"1px solid "+(unread > 0 ? "#f0a020"+"40" : C.ln),borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",gap:12}}>
                   <div style={{width:36,height:36,borderRadius:18,background:unread > 0 ? "#f0a020"+"20" : C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>{c.topic === "pedido" ? "📦" : c.topic === "producto" ? "🕶" : c.topic === "facturacion" ? "💼" : c.topic === "devolucion" ? "↩️" : c.topic === "comercial" ? "🤝" : "💬"}</div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
@@ -7928,7 +7968,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             const prioOf = p => { const m = (p.noteAdmin||"").match(/Priori(?:t[ée]|dad|ty|tà)\s*(\d)/i); return m ? +m[1] : 9; };
             const today0 = new Date().toISOString().slice(0,10);
             const urg = p => { const sg = dtag(p,"seg"); return sg && sg <= today0 ? 0 : p.stage === "interesado" ? 1 : 2; };
-            const active = myProspects.filter(p => p.stage !== "cliente" && p.stage !== "descartado").sort((a,b) => urg(a)-urg(b) || prioOf(a)-prioOf(b) || (a.stage==="nuevo"?0:1)-(b.stage==="nuevo"?0:1));
+            const active = myProspects.filter(p => p.stage !== "cliente" && p.stage !== "descartado").sort((a,b) => urg(a)-urg(b) || PSCORE(b)-PSCORE(a) || prioOf(a)-prioOf(b) || (a.stage==="nuevo"?0:1)-(b.stage==="nuevo"?0:1));
             const nNew = myProspects.filter(p => p.stage === "nuevo" && !ptag(p,"cartera")).length;
             const stageOf = s => PSTAGES.find(x => x[0] === s) || PSTAGES[0];
             const out = products.filter(p => p.active !== false && p.stock === 0);
@@ -7948,25 +7988,28 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   <Btn small ghost onClick={() => setView("d-prospectos")}>{t("voirTout")}</Btn>
                 </div>
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:active.length?14:0}}>
-                  {PSTAGES.map(([v,k,col]) => { const n = myProspects.filter(p => p.stage===v).length; return <span key={v} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"5px 10px",borderRadius:20,background:col+"14",border:"1px solid "+col+"35",fontSize:11,fontFamily:BD,fontWeight:600,color:col}}><span style={{width:7,height:7,borderRadius:4,background:col}} />{t(k)} · {n}</span>; })}
+                  {PGROUPS.filter(g => g[0] !== "cartera").map(([v,k,,col]) => { const n = myProspects.filter(p => PGROUP(p)===v).length; if (!n) return null; return <button key={v} className="mn-press" onClick={() => { setEd({_pQ:"", _pGroup:v}); setView("d-prospectos"); }} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"5px 10px",borderRadius:20,background:col+"14",border:"1px solid "+col+"35",fontSize:11,fontFamily:BD,fontWeight:600,color:col,cursor:"pointer"}}><span style={{width:7,height:7,borderRadius:4,background:col}} />{t(k)} · {n}</button>; })}
                 </div>
                 {active.length === 0 ? <div style={{fontSize:12,fontFamily:BD,color:C.gr,padding:"14px",background:C.bg,borderRadius:10,lineHeight:1.5}}>{t("sinSeguimiento")}</div> :
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(230px,1fr))",gap:10}}>
-                  {active.slice(0,6).map(p => { const st = stageOf(p.stage); const phone = (p.phone||"").replace(/[^0-9+]/g,""); return (
-                    <div key={p.id} className="mn-lift" style={{position:"relative",border:"1px solid "+st[2]+"40",borderLeft:"4px solid "+st[2],background:"linear-gradient(150deg,"+st[2]+"10,"+C.wh+" 65%)",borderRadius:12,padding:"12px 14px"}}>
+                  {active.slice(0,6).map(p => { const g0 = PGROUPS.find(x => x[0] === PGROUP(p)) || PGROUPS.find(x => x[0] === "porcontactar"); const st = [p.stage, g0[1], g0[3]]; const [lk,lc] = PSCORE_LABEL(PSCORE(p)); const openP = () => { setEd({_pQ:p.name||"", _pGroup:"all", _pOpen:{[p.id]:true}}); setView("d-prospectos"); try { window.scrollTo({top:0}); } catch(e) {} }; const phone = (p.phone||"").replace(/[^0-9+]/g,""); return (
+                    <div key={p.id} className="mn-lift" onClick={e => { if (!e.target.closest("a,button")) openP(); }} style={{cursor:"pointer",position:"relative",border:"1px solid "+st[2]+"40",borderLeft:"4px solid "+st[2],background:"linear-gradient(150deg,"+st[2]+"10,"+C.wh+" 65%)",borderRadius:12,padding:"12px 14px"}}>
                       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8}}>
                         <div style={{minWidth:0}}>
                           <div style={{fontSize:13,fontFamily:BD,fontWeight:700,color:C.dk,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}</div>
                           <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginTop:2}}>{[p.city,p.country].filter(Boolean).join(" · ")||"—"}</div>
                         </div>
-                        <span style={{fontSize:10,fontFamily:BD,fontWeight:800,letterSpacing:.5,color:"#fff",background:st[2],padding:"3px 7px",borderRadius:8,whiteSpace:"nowrap"}}>{t(st[1]).toUpperCase()}</span>
+                        </div>
+                      <div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",marginTop:7}}>
+                        <span style={{fontSize:10,fontFamily:BD,fontWeight:700,color:st[2],background:st[2]+"14",border:"1px solid "+st[2]+"35",padding:"2px 7px",borderRadius:8,whiteSpace:"nowrap"}}>{t(st[1])}</span>
+                        <span style={{display:"inline-flex",alignItems:"center",gap:4,fontSize:10,fontFamily:BD,fontWeight:700,color:lc,background:lc+"12",padding:"2px 7px",borderRadius:8}} title={t("probPedido")}>🎯 {t(lk)}</span>
                       </div>
-                      {p.noteAdmin && <div style={{fontSize:11,fontFamily:BD,color:C.dk,background:C.wh,border:"1px dashed "+st[2]+"50",borderRadius:7,padding:"6px 8px",marginTop:8,lineHeight:1.4}}>💬 {linkify(pnote(p.noteAdmin))}</div>}
+                      {p.noteAdmin && <div style={{fontSize:11,fontFamily:BD,color:C.dk,background:C.wh,border:"1px dashed "+st[2]+"50",borderRadius:7,padding:"6px 8px",marginTop:7,lineHeight:1.4,display:"-webkit-box",WebkitLineClamp:4,WebkitBoxOrient:"vertical",overflow:"hidden"}}>💬 {pnote(p.noteAdmin)}</div>}
                       <div style={{display:"flex",gap:5,flexWrap:"wrap",marginTop:10}}>
                         {phone && <a href={"https://wa.me/"+phone.replace("+","")} target="_blank" rel="noopener noreferrer" className="mn-press" style={mini("#25D366","#fff")}>{ic(ICO.chat)}WhatsApp</a>}
                         {phone && <a href={"tel:"+phone} className="mn-press" style={mini(C.wh,C.dk,C.ln)}>{t("llamar")}</a>}
                         {p.email && <a href={"mailto:"+p.email} className="mn-press" style={mini(C.wh,C.dk,C.ln)}>{ic(ICO.mail)}Email</a>}
-                        <button className="mn-press" onClick={() => setView("d-prospectos")} style={mini(st[2]+"14",st[2],st[2]+"40")}>{t("cambiarEstado")} →</button>
+                        <button className="mn-press" onClick={openP} style={mini(st[2]+"14",st[2],st[2]+"40")}>{t("abrirFicha")} →</button>
                       </div>
                     </div>); })}
                 </div>}
@@ -8383,8 +8426,9 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
 
       {view === "d-ord" && <Sec title={t("mesCmd")}>
         {(() => {
-          const totalSales = distOrders.reduce((s,o) => s+(o.total||0), 0);
-          const myComm = totalSales * ((user.commRate||0)/100);
+          const liveOrders = distOrders.filter(o => !hasTag(o,"estado:rechazado"));
+          const totalSales = liveOrders.reduce((s,o) => s+(o.total||0), 0);
+          const myComm = liveOrders.reduce((s,o) => s+(o.comm||0), 0);
           const pendingOrders = distOrders.filter(o => o.pay !== "paid");
           const pendingAmount = pendingOrders.reduce((s,o) => s+(o.total||0), 0);
           return <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))",gap:10,marginBottom:16}}>
@@ -9136,8 +9180,9 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             : <div style={{display:"flex",flexDirection:"column",gap:12}}>
               {dists.map((d,i) => {
                 const dLabel = (d.co||"").replace(/ Showroom$/i,"").trim();
-                const dClients = clients.filter(c => (c.channel||"").toLowerCase().includes(dLabel.toLowerCase()));
-                const dOrders = orders.filter(o => (o.dist||"").toLowerCase().includes(dLabel.toLowerCase()));
+                const dClients = dLabel ? clients.filter(c => (c.channel||"").toLowerCase().includes(dLabel.toLowerCase())) : [];
+                const dOrders = dLabel ? orders.filter(o => (o.dist||"").toLowerCase().includes(dLabel.toLowerCase())) : [];
+                const dMissing = [[!d.co,"perfilEmpresa"],[!d.phone,"telephone"],[!d.city,"ville"],[!d.country,"pays"]].filter(x => x[0]).map(x => t(x[1]));
                 const dSales = dOrders.reduce((s,o) => s+o.total, 0);
                 const dComm = dOrders.reduce((s,o) => s+(o.comm||0), 0);
                 const dPaid = dOrders.filter(o => o.pay === "paid").reduce((s,o) => s+(o.comm||0), 0);
@@ -9152,6 +9197,8 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                           {d.country && <span style={{fontSize:11,fontFamily:BD,color:C.gr,background:C.bg,padding:"2px 8px",borderRadius:10}}>{d.country}</span>}
                         </div>
                         <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:2}}>{d.name} · {d.email}{d.phone?" · "+d.phone:""}{d.city?" · "+d.city:""}</div>
+                        {dMissing.length > 0 ? <div style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:6,fontSize:11,fontFamily:BD,fontWeight:600,color:"#b0643c",background:"#b0643c14",border:"1px solid #b0643c35",padding:"2px 8px",borderRadius:8}}>⚠ {t("perfilIncompleto")}: {dMissing.join(", ")}{!d.co ? " — "+t("perfilSinEmpresa") : ""}</div>
+                          : <div style={{display:"inline-flex",alignItems:"center",gap:5,marginTop:6,fontSize:11,fontFamily:BD,fontWeight:600,color:"#1d6e4e"}}>✓ {t("perfilCompleto")}</div>}
                       </div>
                       <div style={{display:"flex",gap:16,alignItems:"center",flexShrink:0}}>
                         <div style={{textAlign:"center"}}><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("clients")}</div><div style={{fontSize:16,fontFamily:BD,color:C.dk,fontWeight:700}}>{dClients.length}</div></div>
@@ -9795,6 +9842,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 {p.noteAdmin && <div style={{fontSize:11,fontFamily:BD,color:"#7a5c3a",background:"#e8d5c030",border:"1px solid #e8d5c0",borderRadius:6,padding:"6px 10px",marginTop:10,lineHeight:1.5}}>📝 {linkify(pnote(p.noteAdmin))}</div>}
                 {(() => { const g = PGROUPS.find(x => x[0] === PGROUP(p)); const u = ptag(p,"ult"), n = ptag(p,"ped"), cr = ptag(p,"carrito"), sg = dtag(p,"seg"); return <div style={{display:"flex",gap:5,flexWrap:"wrap",marginTop:8}}>
                   {g && <span style={{fontSize:10,fontFamily:BD,fontWeight:700,color:"#fff",background:g[3],padding:"2px 7px",borderRadius:7}}>{t(g[1])}</span>}
+                  {(() => { const v = PSCORE(p), [lk,lc] = PSCORE_LABEL(v); return <span title={t("probPedido")} style={{fontSize:10,fontFamily:BD,fontWeight:800,color:lc,background:lc+"18",border:"1px solid "+lc+"55",padding:"1px 7px",borderRadius:7}}>🎯 {t(lk)}</span>; })()}
                   {u && <span style={{fontSize:10,fontFamily:BD,fontWeight:600,color:C.dk,background:C.bg,padding:"2px 7px",borderRadius:7}}>{t("ultPedido")} {fmtYM(u)}{n ? " · "+n : ""}</span>}
                   {cr && <span style={{fontSize:10,fontFamily:BD,fontWeight:600,color:"#8e44ad",background:"#8e44ad14",padding:"2px 7px",borderRadius:7}}>🛒 {fmtYM(cr)}</span>}
                   {sg && <span style={{fontSize:10,fontFamily:BD,fontWeight:600,color:C.dk,background:C.bg,padding:"2px 7px",borderRadius:7}}>📅 {sg.slice(8,10)+"/"+sg.slice(5,7)}</span>}
@@ -9822,7 +9870,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         const prio = p => { const m = (p.noteAdmin||"").match(/Priori(?:t[ée]|dad|ty|tà)\s*(\d)/i); return m ? +m[1] : 9; };
         const ult = p => ptag(p,"ult") || ptag(p,"carrito") || "";
         const segOf = p => { const v = dtag(p,"seg"); return v && v <= new Date().toISOString().slice(0,10) ? 0 : 1; };
-        const sorted = arr => [...arr].sort((a,b) => segOf(a)-segOf(b) || prio(a)-prio(b) || ult(b).localeCompare(ult(a)) || (a.name||"").localeCompare(b.name||""));
+        const sorted = arr => [...arr].sort((a,b) => segOf(a)-segOf(b) || PSCORE(b)-PSCORE(a) || prio(a)-prio(b) || ult(b).localeCompare(ult(a)) || (a.name||"").localeCompare(b.name||""));
         const matches = p => !q || [p.name,p.city,p.email,p.noteDist,pnote(p.noteAdmin)].some(v => String(v||"").toLowerCase().includes(q));
         const counts = {}; myProspects.forEach(p => { const g = PGROUP(p); counts[g] = (counts[g]||0) + 1; });
         const stageOf = s => PSTAGES.find(x => x[0] === s) || PSTAGES[0];
@@ -9850,7 +9898,8 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{flex:1,minWidth:0}}>
                 <div style={{fontSize:14,fontFamily:BD,fontWeight:700,color:C.dk,display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>{p.name}{pr < 4 && <span style={{fontSize:10,fontWeight:800,color:"#fff",background:[ACC.wine,ACC.gold,ACC.sea][pr-1],padding:"2px 7px",borderRadius:8}}>P{pr}</span>}{note && <span style={{fontSize:10,fontWeight:800,letterSpacing:.5,color:"#fff",background:CL.dk,padding:"2px 7px",borderRadius:8}}>{t("viaMinue").toUpperCase()}</span>}</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:3}}>{[p.city,p.country].filter(Boolean).join(" · ")||"—"}</div>
-                {(u || cr || seg || logs.length > 0) && <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:6}}>
+                {<div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:6}}>
+                  {(() => { const v = PSCORE(p), [lk,lc] = PSCORE_LABEL(v); return <span title={t("probPedido")} style={{fontSize:11,fontFamily:BD,fontWeight:800,color:"#fff",background:lc,padding:"3px 8px",borderRadius:7}}>🎯 {t(lk)}</span>; })()}
                   {u && <span style={{fontSize:11,fontFamily:BD,fontWeight:600,color:C.dk,background:gc+"18",padding:"3px 8px",borderRadius:7}}>{t("ultPedido")}: {fmtYM(u)}{n ? " · "+n+" "+t("pedidosN") : ""}</span>}
                   {cr && <span style={{fontSize:11,fontFamily:BD,fontWeight:600,color:crOld?C.gr:"#8e44ad",background:(crOld?C.gr:"#8e44ad")+"18",padding:"3px 8px",borderRadius:7}}>🛒 {crOld ? t("carritoAntiguo") : t("carritoLbl")} {fmtYM(cr)}</span>}
                   {seg && <span style={{fontSize:11,fontFamily:BD,fontWeight:700,color:due?"#fff":C.dk,background:due?ACC.wine:C.bg,border:"1px solid "+(due?ACC.wine:C.ln),padding:"3px 8px",borderRadius:7}}>📅 {due ? t("tocaHoy") : t("proxSeguimiento")} {seg.slice(8,10)+"/"+seg.slice(5,7)}</span>}
