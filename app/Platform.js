@@ -2241,6 +2241,9 @@ export default function App() {
   const distCo = user ? (user.co||"") : "";
   const isMyChannel = (ch) => { if (!ch || !distCo) return false; const a = ch.toLowerCase().trim(); const b = distCo.toLowerCase().trim(); const bClean = b.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); const aClean = a.replace(/ showroom$/i,"").replace(/ diffusion$/i,"").trim(); return a === b || aClean === bClean; };
   const distClients = clients.filter(c => isMyChannel(c.channel));
+  // Clientas actuales de Minuë asignadas al showroom que aún no tienen ficha de cliente: se pueden elegir en el carrito y se crea la ficha
+  const distProspectClients = prospects.filter(p => isMyChannel(p.distributor) && (p.stage === "cliente" || /\[actual:1\]/.test(p.noteAdmin||"")) && !clients.some(c => String(c.name||"").toLowerCase().trim() === String(p.name||"").toLowerCase().trim()));
+  const prospectToNewClient = (p) => { const m = String(p.noteAdmin||"").match(/\(([^,()]+),/); return {name:p.name||"",contact:(m?m[1].trim():""),city:p.city||"",country:p.country||user.country||"ES",postalCode:"",phone:p.phone||"",companyEmail:p.email||"",companyName:"",taxId:"",address:"",shippingAddress:"",shippingCity:p.city||"",shippingPostal:"",shippingCountry:"",_fromCart:true}; };
   const distLabel = distCo.replace(/ Showroom$/i,"").trim() || "Direct";
   // Equipo de un showroom: usuario distributor con [equipo] en notas. Ve clientes/pedidos del showroom, sin comisiones ni condiciones.
   const isTeamUser = u => !!u && /\[equipo\]/i.test(u.notes||"");
@@ -8365,10 +8368,13 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       {view === "d-cart" && <Sec title={t("panier")} right={cartEntries.length > 0 ? <Btn small ghost onClick={() => askConfirm(t("confirmVaciarCarrito"), () => { setCart({}); setCartCl(""); setCartNotes(""); setFundaPref([]); setPreferredDate(""); setShippingAddr("saved"); setNewShipAddr({street:"",city:"",zip:"",country:""}); setCartPayMethod(""); try { localStorage.removeItem("minue_cart_"+user.email); } catch(e){} toast(t("carritoVaciado")); })} style={{color:C.rd,borderColor:C.rd+"60"}}>{t("vaciarCarrito")}</Btn> : null}>
         <div style={{marginBottom:14,padding:"12px 16px",background:C.wh,border:"1px solid "+C.ln,borderRadius:4,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
           <span style={{fontSize:12,color:C.gr,fontFamily:BD,fontWeight:500}}>{t("cmdPour")}</span>
-          {distClients.length > 0 ? <>
-            <select value={cartCl} onChange={e => setCartCl(e.target.value)} style={{flex:1,minWidth:180,padding:8,border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:12,background:C.bg,color:C.dk}}>
+          {(distClients.length > 0 || distProspectClients.length > 0) ? <>
+            <select value={cartCl} onChange={e => { const v = e.target.value; if (v.startsWith("__p:")) { const pr = prospects.find(x => String(x.id) === v.slice(4)); if (pr) { setModal("newCl"); setEd(prospectToNewClient(pr)); toast("Completa la dirección y el NIF de "+pr.name+" para crear su ficha"); } return; } setCartCl(v); }} style={{flex:1,minWidth:180,padding:8,border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:12,background:C.bg,color:C.dk}}>
               <option value="">{t("choisir")}</option>
               {distClients.map(c => <option key={c.id} value={c.name}>{c.name} · {c.city||"—"} {c.status==="vip"?"★":""}</option>)}
+              {distProspectClients.length > 0 && <optgroup label="Clientes actuales de Minuë · crear ficha">
+                {distProspectClients.map(p => <option key={"p"+p.id} value={"__p:"+p.id}>{p.name} · {p.city||"—"} (nueva ficha)</option>)}
+              </optgroup>}
             </select>
             <button onClick={() => { setModal("newCl"); setEd({name:"",contact:"",city:"",country:user.country||"FR",postalCode:"",phone:"",companyEmail:"",companyName:"",taxId:"",address:"",shippingAddress:"",shippingCity:"",shippingPostal:"",shippingCountry:"",_fromCart:true}); }} style={{padding:"8px 14px",background:"transparent",color:C.dk,border:"1px solid "+C.dk,borderRadius:3,fontSize:12,fontFamily:BD,fontWeight:600,cursor:"pointer",whiteSpace:"nowrap"}}>{t("nouveau")}</button>
           </> : <>
