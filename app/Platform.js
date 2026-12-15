@@ -12,6 +12,10 @@ const imgScale = (model) => IMG_SCALE[(model||"").toUpperCase().trim()] || IMG_S
 const PSTAGES = [["nuevo","etapaNuevo","#8e44ad"],["contactado","etapaContactado","#2980b9"],["interesado","etapaInteresado","#c47a00"],["cliente","etapaCliente","#1d6e4e"],["descartado","etapaDescartado","#9aa4a0"]];
 const BD = "'DM Sans',system-ui,sans-serif";
 const LOGO = "data:image/jpeg;base64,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";
+
+// Ask Shopify's CDN for a resized image (much lighter than the original PNG)
+const thumb = (u, w = 600) => (typeof u === "string" && /^https:\/\/cdn\.shopify\.com\/s\/files\//.test(u) && !/[?&]width=/.test(u)) ? u + (u.includes("?") ? "&" : "?") + "width=" + w : u;
+
 const fmt = n => n.toFixed(2).replace(".",",");
 const applyDiscount = (subtotal, type, value) => {
   const v = Number(value) || 0;
@@ -23,7 +27,13 @@ const applyDiscount = (subtotal, type, value) => {
 /* La BD solo admite fr/es/en en users.lang: otros idiomas (it) se guardan como [lang:xx] en notas */
 const LANG_DB = l => (["fr","es","en"].includes(l) ? l : "en");
 const withLangTag = (notes, l) => { const base = String(notes || "").replace(/\s*\[lang:[a-z]{2}\]/g, "").trim(); return ["fr","es","en"].includes(l) ? base : (base + "\n[lang:" + l + "]").trim(); };
+/* Recargo de equivalencia (ES): se guarda como [re] en las notas del cliente */
+const RE_RATE = 5.2;
+const hasRE = c => /\[re\]/.test(String((c && c.notes) || ""));
+const withRE = (notes, on) => { const base = String(notes || "").replace(/\s*\[re\]/g, "").trim(); return on ? (base + "\n[re]").trim() : base; };
 const langOf = r => ((String((r && r.notes) || "").match(/\[lang:(fr|es|en|it)\]/) || [])[1]) || (r && r.lang) || "fr";
+// Automatic emails (see app/api/notify/route.js). Fire-and-forget: never blocks the UI.
+const notifyEvent = (payload) => { try { fetch("/api/notify", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(payload), keepalive:true}).catch(() => {}); } catch(e) {} };
 const hashPw = async (plain, email) => { const data = new TextEncoder().encode("minue_" + (email||"").toLowerCase().trim() + "_" + plain); const buf = await crypto.subtle.digest("SHA-256", data); return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join(""); };
 
 /* ═══ i18n DICTIONARY ═══ */
@@ -1081,8 +1091,8 @@ const T = {
 
 /* ═══ PRICING TIERS (Essential only) ═══ */
 const TIERS = [
-  {min:1,max:9,price:26.90,label:"< 10",payK:"paiementUnique",shipK:"dePago",dispK:"expOpt"},
-  {min:10,max:19,price:22.90,label:"10-19",payK:"paiementUnique",shipK:"dePago",dispK:"expOpt"},
+  {min:1,max:9,price:24.90,label:"< 10",payK:"paiementUnique",shipK:"dePago",dispK:"expOpt"},
+  {min:10,max:19,price:21.90,label:"10-19",payK:"paiementUnique",shipK:"dePago",dispK:"expOpt"},
   {min:20,max:29,price:19.90,label:"20-29",payK:"deuxPaiements30",shipK:"gratuit",dispK:"exp2"},
   {min:30,max:39,price:18.90,label:"30-39",payK:"deuxPaiements30",shipK:"gratuit",dispK:"exp3"},
   {min:40,max:60,price:17.90,label:"40-60",payK:"deuxPaiements1545",shipK:"gratuit",dispK:"exp3"},
@@ -1820,7 +1830,36 @@ export default function App() {
     if (!dbReady) return;
     const load = async () => {
       try {
-        const {data:prods} = await supabase.from("products").select("*").eq("active",true);
+        // Fire every query at once (in parallel) instead of one after another
+        const isStaffL = !!(user && (user.role === "admin" || user.role === "team"));
+        const __P = [supabase.from("products").select("*").eq("active",true),
+          supabase.from("users").select("*"),
+          supabase.from("clients").select("*"),
+          supabase.from("orders").select("*").order("created_at",{ascending:false}),
+          supabase.from("order_lines").select("*"),
+          supabase.from("promos").select("*"),
+          (isStaffL ? supabase.from("product_alerts").select("*") : null),
+          ((user && !isStaffL) ? supabase.from("product_alerts").select("*").eq("client_email", user.email) : null),
+          supabase.from("client_history").select("*"),
+          supabase.from("supplier_orders").select("*").order("created_at",{ascending:false}),
+          supabase.from("product_costs").select("*"),
+          supabase.from("business_config").select("*").eq("key","channel_config").maybeSingle(),
+          supabase.from("fixed_costs").select("*").order("created_at",{ascending:true}),
+          supabase.from("news").select("*").order("created_at",{ascending:false}),
+          supabase.from("faqs").select("*"),
+          supabase.from("tasks").select("*").order("created_at",{ascending:false}),
+          (user ? supabase.from("user_favorites").select("product_id").eq("user_email",user.email) : null),
+          supabase.from("packaging").select("*").order("sort_order",{ascending:true}),
+          (user ? supabase.from("private_notes").select("*").eq("author_email",user.email) : null),
+          supabase.from("defective_products").select("*").order("created_at",{ascending:false}),
+          supabase.from("packaging_inventory").select("*"),
+          supabase.from("client_recommendations").select("*"),
+          supabase.from("conversations").select("*").order("updated_at",{ascending:false}),
+          supabase.from("messages").select("*").order("created_at",{ascending:true}),
+          supabase.from("order_history").select("*").order("created_at",{ascending:false}),
+          supabase.from("timeclock").select("*").order("timestamp",{ascending:false})
+        ].map(q => q ? Promise.resolve(q).catch(err => ({data:null, error:err})) : Promise.resolve({data:null}));
+        const {data:prods} = await __P[0];
         if (prods && prods.length > 0) {
           const localProducts = products;
           setProducts(prods.map(r => {
@@ -1832,72 +1871,72 @@ export default function App() {
             return dbProd;
           }));
         }
-        const {data:usrs} = await supabase.from("users").select("*");
+        const {data:usrs} = await __P[1];
         if (usrs && usrs.length > 0) setUsers(usrs.map(dbToUser));
-        const {data:cls} = await supabase.from("clients").select("*");
+        const {data:cls} = await __P[2];
         if (cls) { setClients(cls.map(dbToClient)); if (user) { const myClient = cls.find(c => c.user_id === user.id || (c.name && user.co && c.name.toLowerCase() === user.co.toLowerCase()) || (c.name && user.name && c.name.toLowerCase() === user.name.toLowerCase()) || (c.company_email && user.email && c.company_email.toLowerCase() === user.email.toLowerCase())); if (myClient) setAccountData({companyName:myClient.company_name||"",taxId:myClient.tax_id||"",address:myClient.address||"",postalCode:myClient.postal_code||"",city:myClient.city||"",country:myClient.country||"",phone:myClient.phone||"",companyEmail:myClient.company_email||"",bankHolder:myClient.bank_holder||"",iban:myClient.iban||"",bic:myClient.bic||"",shippingAddress:myClient.shipping_address||"",shippingCity:myClient.shipping_city||"",shippingPostal:myClient.shipping_postal||"",shippingCountry:myClient.shipping_country||""}); } }
-        const {data:ords} = await supabase.from("orders").select("*").order("created_at",{ascending:false});
+        const {data:ords} = await __P[3];
         if (ords) {
-          const {data:allLines} = await supabase.from("order_lines").select("*");
+          const {data:allLines} = await __P[4];
           const linesByOrder = {};
           (allLines||[]).forEach(l => { if(!linesByOrder[l.order_id]) linesByOrder[l.order_id]=[]; linesByOrder[l.order_id].push({model:l.model,color:l.color,sku:l.sku,qty:l.quantity,price:Number(l.unit_price),col:l.collection,qtyServed:l.qty_received==null?l.quantity:l.qty_received,lineStatus:l.line_status||"complete"}); });
           // DB is the single source of truth — no merge with hardcoded/local orders
           setOrders(ords.map(o => dbToOrder(o, linesByOrder[o.id]||[])));
         }
-        const {data:prms} = await supabase.from("promos").select("*");
+        const {data:prms} = await __P[5];
         if (prms) setPromos(prms.map(dbToPromo));
 
         // Product alerts (waitlist)
         try {
-          if (user && (user.role === "admin" || user.role === "team")) { const {data:als} = await supabase.from("product_alerts").select("*"); if (als) setProductAlerts(als); }
-          else if (user) { const {data:als} = await supabase.from("product_alerts").select("*").eq("client_email", user.email); if (als) setProductAlerts(als); }
-          try { const {data:ch} = await supabase.from("client_history").select("*"); if (ch) setClientHistory(ch); } catch(e) {}
-          try { const {data:so} = await supabase.from("supplier_orders").select("*").order("created_at",{ascending:false}); if (so) setSupplierOrders(so); } catch(e) {}
+          if (user && (user.role === "admin" || user.role === "team")) { const {data:als} = await __P[6]; if (als) setProductAlerts(als); }
+          else if (user) { const {data:als} = await __P[7]; if (als) setProductAlerts(als); }
+          try { const {data:ch} = await __P[8]; if (ch) setClientHistory(ch); } catch(e) {}
+          try { const {data:so} = await __P[9]; if (so) setSupplierOrders(so); } catch(e) {}
         } catch(e) {}
         // Business config
         try {
-          const {data:pcosts} = await supabase.from("product_costs").select("*");
+          const {data:pcosts} = await __P[10];
           if (pcosts) { const cm = {}; pcosts.forEach(r => { cm[r.product_id] = {supplier:Number(r.supplier_cost)||0, freight:Number(r.freight_cost)||0, customs:Number(r.customs_cost)||0, packaging:Number(r.packaging_cost)||0}; }); setProductCosts(cm); }
-          const {data:bcfg} = await supabase.from("business_config").select("*").eq("key","channel_config").maybeSingle();
+          const {data:bcfg} = await __P[11];
           if (bcfg && bcfg.value) { try { setChannelConfig(typeof bcfg.value === "string" ? JSON.parse(bcfg.value) : bcfg.value); } catch(e){} }
-          const {data:fcosts} = await supabase.from("fixed_costs").select("*").order("created_at",{ascending:true});
+          const {data:fcosts} = await __P[12];
           if (fcosts) setFixedCosts(fcosts.map(r => ({id:r.id, name:r.name, category:r.category||"fijos", amount:Number(r.amount)||0, frequency:r.frequency||"monthly"})));
         } catch(e) { console.log("Business config load:", e); }
-        const {data:nws} = await supabase.from("news").select("*").order("created_at",{ascending:false});
+        const {data:nws} = await __P[13];
         if (nws) setNews(nws.map(dbToNews));
-        const {data:fqs} = await supabase.from("faqs").select("*");
+        const {data:fqs} = await __P[14];
         if (fqs) setFaqs(fqs.map(dbToFaq));
-        const {data:tsks} = await supabase.from("tasks").select("*").order("created_at",{ascending:false});
+        const {data:tsks} = await __P[15];
         if (tsks) setTasks(tsks.map(t => ({id:t.id,title:t.title,desc:t.description||"",priority:t.priority||"moyenne",area:t.area||"commercial",status:t.status||"aFaire",dueDate:t.due_date||"",assignee:t.assignee||"",date:t.created_at?new Date(t.created_at).toLocaleDateString("fr-FR"):"-"})));
         if (user && usrs) { const fresh = usrs.map(dbToUser).find(u => u.email.toLowerCase() === user.email.toLowerCase()); if (fresh && fresh.active) { setUser(fresh); try { localStorage.setItem("minue_session", JSON.stringify({user:fresh,ts:Date.now()})); } catch(e) {} } else if (fresh && !fresh.active) { setUser(null); try { localStorage.removeItem("minue_session"); } catch(e) {} } }
-        if (user) { const {data:fvs} = await supabase.from("user_favorites").select("product_id").eq("user_email",user.email); if (fvs) setFavs(fvs.map(f => f.product_id)); }
-        const {data:pks} = await supabase.from("packaging").select("*").order("sort_order",{ascending:true});
+        if (user) { const {data:fvs} = await __P[16]; if (fvs) setFavs(fvs.map(f => f.product_id)); }
+        const {data:pks} = await __P[17];
         if (pks && pks.length > 0) setPackItems(pks.map(r => ({id:r.id,type:r.type,name:{fr:r.name_fr||"",es:r.name_es||"",en:r.name_en||""},desc:{fr:r.desc_fr||"",es:r.desc_es||"",en:r.desc_en||""},imageUrl:r.image_url||"",on:r.active!==false})));
-        if (user) { const {data:pns} = await supabase.from("private_notes").select("*").eq("author_email",user.email); if (pns) { const notesMap = {}; pns.forEach(n => { notesMap[n.client_id] = n.content; }); setPrivateNotes(notesMap); } }
-        const {data:defs} = await supabase.from("defective_products").select("*").order("created_at",{ascending:false});
+        if (user) { const {data:pns} = await __P[18]; if (pns) { const notesMap = {}; pns.forEach(n => { notesMap[n.client_id] = n.content; }); setPrivateNotes(notesMap); } }
+        const {data:defs} = await __P[19];
         if (defs) setDefectives(defs);
-        const {data:pinv} = await supabase.from("packaging_inventory").select("*");
+        const {data:pinv} = await __P[20];
         if (pinv && pinv.length > 0) { const ps = {}; pinv.forEach(p => { ps[p.item_type] = p.quantity; }); setPackStock(prev => ({...prev,...ps})); }
-        const {data:recs} = await supabase.from("client_recommendations").select("*");
+        const {data:recs} = await __P[21];
         if (recs) { const r = {}; recs.forEach(rc => { if (!r[rc.client_email]) r[rc.client_email] = []; r[rc.client_email].push(rc.product_id); }); setRecommendations(r); }
         // Load conversations & messages
-        const {data:convs} = await supabase.from("conversations").select("*").order("updated_at",{ascending:false});
+        const {data:convs} = await __P[22];
         if (convs && convs.length > 0) {
-          const {data:msgs} = await supabase.from("messages").select("*").order("created_at",{ascending:true});
+          const {data:msgs} = await __P[23];
           const msgsByConv = {};
           (msgs||[]).forEach(m => { if(!msgsByConv[m.conversation_id]) msgsByConv[m.conversation_id] = []; msgsByConv[m.conversation_id].push({id:m.id,from:m.sender_email,fromName:m.sender_name,fromRole:m.sender_role,text:m.content,date:m.created_at,read:m.read_at!==null}); });
           setConversations(convs.map(c => ({id:c.id,clientEmail:c.client_email,clientName:c.client_name,clientCompany:c.client_company,subject:c.subject,topic:c.topic,orderRef:c.order_ref,status:c.status||"open",createdAt:c.created_at,updatedAt:c.updated_at,messages:msgsByConv[c.id]||[]})));
         }
         // Load order history
         try {
-          const {data:hist} = await supabase.from("order_history").select("*").order("created_at",{ascending:false});
+          const {data:hist} = await __P[24];
           if (hist) {
             const h = {};
             hist.forEach(r => { if (!h[r.order_id]) h[r.order_id] = []; h[r.order_id].push({id:r.id,orderId:r.order_id,action:r.action,details:r.details,user:r.user_name,userEmail:r.user_email,role:r.user_role,timestamp:r.created_at}); });
             setOrderHistory(h);
           }
         } catch(e) {}
-        const {data:tcs} = await supabase.from("timeclock").select("*").order("timestamp",{ascending:false});
+        const {data:tcs} = await __P[25];
         if (tcs) { setTimeclock(tcs); if (user) { const last = tcs.find(d => d.user_email === user.email); setClockStatus(last?.type === "in" ? "in" : "out"); } }
       } catch(e) { console.log("DB load fallback:", e); }
       setLoading(false);
@@ -1915,6 +1954,7 @@ export default function App() {
       if (oErr) { toast("⚠ "+t("errorGuardar")+" ("+oErr.message+")", "error"); return; }
       if (data) setOrders(p => p.map(o => o.id === order.id && !o.dbId ? {...o, dbId:data.id} : o));
       if (data && lines) { const {error:lErr} = await supabase.from("order_lines").insert(lines.map(l => ({order_id:data.id,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential"}))); if (lErr) toast("⚠ "+t("errorGuardar")+" ("+lErr.message+")", "error"); }
+      if (data) notifyEvent({type:"order", event:"new", order:order.id});
     } catch(e) { console.log("DB save order:", e); toast("⚠ "+t("errorGuardar"), "error"); }
   };
 
@@ -1923,6 +1963,7 @@ export default function App() {
     try {
       const {error:upErr} = await supabase.from("orders").update({status:order.status,payment:order.pay,invoice_number:order.invoiceNumber||null,invoice_date:order.invoiceDate||null,tax_rate:(order.taxRate!=null ? order.taxRate : defaultTax(clients.find(c => c.name === order.client) || {})),track_number:order.track,carrier:order.carrier,track_url:order.trackUrl,notes_internal:order.notes,notes_client:order.clientNotes,total:order.total,items_count:order.items,shipping_cost:order.shippingCost,commission:order.comm,payment_method:order.payMethod||null,payment_link:order.paymentLink||null,payment_due_date:order.payDueDate||null,payment_reminder_days:order.payReminderDays||null,pay_split1_amount:order.paySplit1Amount||null,pay_split1_date:order.paySplit1Date||null,pay_split1_done:order.paySplit1Done||false,pay_split2_amount:order.paySplit2Amount||null,pay_split2_date:order.paySplit2Date||null,pay_split2_done:order.paySplit2Done,discount_type:order.discountType||null,discount_value:order.discountValue||0||false}).eq("id",order.dbId);
       if (upErr) { toast("⚠ "+(upErr.message||"Error al guardar"), "error"); return; }
+      notifyEvent({type:"order", order:order.id});
       if (order.lines && order.lines.length) { const {data:oldL} = await supabase.from("order_lines").select("*").eq("order_id",order.dbId); await supabase.from("order_lines").delete().eq("order_id",order.dbId); const {error:lErr} = await supabase.from("order_lines").insert(order.lines.map(l => ({order_id:order.dbId,model:l.model,color:l.color,sku:l.sku,quantity:l.qty,unit_price:l.price,collection:l.col||"Essential",qty_received:(l.qtyServed==null?l.qty:l.qtyServed),line_status:l.lineStatus||"complete"}))); if (lErr) { if (oldL && oldL.length) await supabase.from("order_lines").insert(oldL.map(({id, ...r}) => r)); toast("⚠ "+t("errorGuardar")+" ("+lErr.message+")", "error"); } }
     } catch(e) { console.log("DB update order:", e); }
   };
@@ -1980,7 +2021,7 @@ export default function App() {
     orders.forEach(o => { if(!clientStats[o.client]) clientStats[o.client]={orders:0,total:0,lastTs:0,channel:""}; clientStats[o.client].orders++; clientStats[o.client].total+=o.total||0; const ts=parseDate(o.date); if(ts>clientStats[o.client].lastTs) clientStats[o.client].lastTs=ts; });
     const clientSummary = clients.slice(0,60).map(c => { const s=clientStats[c.name]||{orders:0,total:0,lastTs:0}; return {nombre:c.name, ciudad:c.city||"", pais:c.country||"", canal:c.channel||"", status:c.status||"", pedidos:s.orders, totalFacturado:Math.round(s.total), diasSinPedir:s.lastTs?Math.floor((now-s.lastTs)/86400000):null}; });
     // Product summary with cost/margin
-    const productSummary = products.filter(p => p.active!==false).slice(0,80).map(p => { const cost=totalCost(p.id); const sell=p.col==="Acetato"?(p.fixedPrice||0):22.90; const margin=sell>0&&cost>0?Math.round((sell-cost)/sell*100):null; return {modelo:p.model, color:p.color, coleccion:p.col, stock:p.stock, vendidoTotal:vel[p.model+" "+p.color]||0, costeUnidad:cost||null, precioVenta:sell, margenPct:margin}; });
+    const productSummary = products.filter(p => p.active!==false).slice(0,80).map(p => { const cost=totalCost(p.id); const sell=p.col==="Acetato"?(p.fixedPrice||0):21.90; const margin=sell>0&&cost>0?Math.round((sell-cost)/sell*100):null; return {modelo:p.model, color:p.color, coleccion:p.col, stock:p.stock, vendidoTotal:vel[p.model+" "+p.color]||0, costeUnidad:cost||null, precioVenta:sell, margenPct:margin}; });
 
     return {
       resumen: {
@@ -2462,6 +2503,7 @@ export default function App() {
         const {data:ord, error} = await supabase.from("orders").insert({order_number:orderNumber, client_id:cl?.id||null, client_name:f.shop, distributor:dist, status:"pending", payment:"pending", total:Math.round(total*100)/100, items_count:units, commission: refDist ? Math.round(total*(refDist.commRate||15))/100 : 0, notes_client:note, notes_internal:"[landing:invierno]"}).select().single();
         if (error || !ord) throw error || new Error("order");
         await supabase.from("order_lines").insert(lines.map(l => ({order_id:ord.id, model:l.p.model, color:l.p.color, sku:l.p.sku, quantity:l.n, unit_price:l.price, collection:l.p.col||""})));
+        notifyEvent({type:"order", event:"new", order:orderNumber});
         setLpDone(orderNumber); setLpCart({});
       } catch(e) { setLpErr(L("err")); }
       setLpSending(false);
@@ -2485,7 +2527,7 @@ export default function App() {
     if (lpDone) return <div style={{minHeight:"100vh",background:C.bg}}>{hero}
       <div style={{maxWidth:560,margin:"40px auto",padding:"0 20px",textAlign:"center"}}>
         <div style={{width:64,height:64,borderRadius:32,background:ACC.green,color:"#fff",fontSize:30,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px"}}>✓</div>
-        <div style={{fontSize:26,fontFamily:DP,color:C.dk,marginBottom:8}}>{L("okTitle")}</div>
+        <div style={{fontSize:26,fontFamily:DP,color:C.dk,marginBottom:8,fontWeight:500}}>{L("okTitle")}</div>
         <div style={{fontSize:14,fontFamily:BD,color:C.gr,lineHeight:1.6}}>{lpDone} · {L("okText")}</div>
       </div></div>;
     return <div style={{minHeight:"100vh",background:C.bg,paddingBottom:110}}>
@@ -2497,7 +2539,7 @@ export default function App() {
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(165px,1fr))",gap:12}}>
           {groups[tab].map(p => { const n = qty(p.id); return (
             <div key={p.id} className="mn-lift" style={{background:C.wh,border:"1px solid "+(n?ACC.green:C.ln),borderRadius:14,overflow:"hidden",display:"flex",flexDirection:"column"}}>
-              <div style={{aspectRatio:"1 / 1",background:"#fff",display:"flex",alignItems:"center",justifyContent:"center"}}><img loading="lazy" src={p.imageUrl} alt={p.model+" "+p.color} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /></div>
+              <div style={{aspectRatio:"1 / 1",background:"#fff",display:"flex",alignItems:"center",justifyContent:"center"}}><img loading="lazy" src={thumb(p.imageUrl)} alt={p.model+" "+p.color} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /></div>
               <div style={{padding:"10px 12px 12px",display:"flex",flexDirection:"column",gap:6,flex:1}}>
                 <div style={{fontSize:15,fontFamily:DP,fontWeight:600,color:C.dk}}>{p.model}</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr}}>{p.color}</div>
@@ -2514,9 +2556,9 @@ export default function App() {
       <div style={{maxWidth:760,margin:"0 auto",padding:"20px min(20px,4vw)"}}>
         <button onClick={() => setLpCheckout(false)} style={{background:"none",border:"none",color:C.gr,fontFamily:BD,fontSize:13,cursor:"pointer",padding:0,marginBottom:14}}>{L("back")}</button>
         <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:14,padding:"16px 18px",marginBottom:16}}>
-          <div style={{fontSize:18,fontFamily:DP,color:C.dk,marginBottom:10}}>{L("yourOrder")}</div>
+          <div style={{fontSize:18,fontFamily:DP,color:C.dk,marginBottom:10,fontWeight:500}}>{L("yourOrder")}</div>
           {lines.map(l => <div key={l.p.id} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 0",borderTop:"1px solid "+C.bg2}}>
-            <img src={l.p.imageUrl} alt="" style={{width:44,height:44,objectFit:"contain",background:C.bg,borderRadius:8}} />
+            <img src={thumb(l.p.imageUrl)} alt="" style={{width:44,height:44,objectFit:"contain",background:C.bg,borderRadius:8}} />
             <div style={{flex:1,fontSize:13,fontFamily:BD,color:C.dk}}><b>{l.p.model}</b> {l.p.color}<div style={{fontSize:12,color:C.gr}}>{l.n} × {fmt(l.price)} €</div></div>
             <div style={{fontSize:14,fontFamily:BD,fontWeight:700,color:C.dk}}>{fmt(l.n*l.price)} €</div>
           </div>)}
@@ -2566,7 +2608,7 @@ export default function App() {
           <div style={{position:"absolute",top:"-12%",right:"-12%",width:"40vw",height:"40vw",maxWidth:480,maxHeight:480,borderRadius:"50%",background:"radial-gradient(circle, rgba(184,134,11,0.14) 0%, transparent 65%)"}} />
           <div style={{position:"relative",padding:"0 8% 8%"}}>
             <div style={{fontSize:12,fontFamily:BD,letterSpacing:4,color:"#c4956a",fontWeight:700,marginBottom:14}}>MINUË · B2B</div>
-            <div style={{fontSize:"min(44px, 3.4vw)",fontFamily:DP,fontWeight:300,fontStyle:"italic",color:"#f8efe6",lineHeight:1.15,marginBottom:18}}>{lang==="es"?"Diseños convertidos en miradas.":lang==="en"?"Designs turned into gazes.":lang==="it"?"Design trasformati in sguardi.":"Des designs convertis en regards."}</div>
+            <div style={{fontSize:"min(44px, 3.4vw)",fontFamily:DP,fontWeight:500,fontStyle:"italic",color:"#f8efe6",lineHeight:1.15,marginBottom:18}}>{lang==="es"?"Diseños convertidos en miradas.":lang==="en"?"Designs turned into gazes.":lang==="it"?"Design trasformati in sguardi.":"Des designs convertis en regards."}</div>
             <div style={{fontSize:13,fontFamily:BD,color:"#f8efe6aa",lineHeight:1.7,maxWidth:380}}>{lang==="es"?"Catálogo SS26, tarifas por volumen y seguimiento de pedidos. Tu espacio mayorista, abierto 24/7.":lang==="en"?"SS26 catalogue, volume pricing and order tracking. Your wholesale space, open 24/7.":lang==="it"?"Catalogo SS26, prezzi a volume e tracciamento ordini. Il tuo spazio wholesale, aperto 24/7.":"Catalogue SS26, tarifs dégressifs et suivi de commande. Votre espace wholesale, ouvert 24h/24."}</div>
             <div style={{display:"flex",gap:18,marginTop:24,flexWrap:"wrap"}}>
               {(lang==="es"?["Catálogo completo","Pedido en 2 min","Tarifas en vivo"]:lang==="en"?["Full catalogue","Order in 2 min","Live pricing"]:lang==="it"?["Catalogo completo","Ordine in 2 min","Prezzi live"]:["Catalogue complet","Commande en 2 min","Tarifs en direct"]).map((b,i) => <span key={i} style={{fontSize:12,fontFamily:BD,color:"#f8efe6",fontWeight:600,display:"flex",alignItems:"center",gap:6}}><span style={{color:"#c4956a"}}>✦</span>{b}</span>)}
@@ -2586,7 +2628,7 @@ export default function App() {
           /* SUCCESS STATE */
           <div className="loginshift" style={{minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"40px 20px",position:"relative",zIndex:1}}>
             <div style={{width:1,height:60,background:"#f8efe615",marginBottom:24}} />
-            <div style={{fontSize:"min(28px, 7vw)",fontFamily:DP,color:"#f8efe6",fontWeight:300,fontStyle:"italic",marginBottom:16,textAlign:"center"}}>{t("demandeEnvoyee").split("!")[0]}</div>
+            <div style={{fontSize:"min(28px, 7vw)",fontFamily:DP,color:"#f8efe6",fontWeight:500,fontStyle:"italic",marginBottom:16,textAlign:"center"}}>{t("demandeEnvoyee").split("!")[0]}</div>
             <div style={{width:30,height:1,background:"#f8efe618",marginBottom:16}} />
             <div style={{fontSize:12,fontFamily:BD,color:"#f8efe645",lineHeight:1.8,maxWidth:280,textAlign:"center",marginBottom:36,letterSpacing:0.3}}>{t("demandeEnvoyee").split("!")[1]}</div>
             <button onClick={() => { setRegSent(false); setRegisterMode(false); }} style={{fontSize:11,fontFamily:BD,color:"#f8efe6",background:"transparent",border:"1px solid #f8efe625",cursor:"pointer",padding:"12px 36px",borderRadius:2,letterSpacing:3,textTransform:"uppercase",transition:"all 0.3s"}} onMouseEnter={e => {e.target.style.background="#f8efe610";e.target.style.borderColor="#f8efe640"}} onMouseLeave={e => {e.target.style.background="transparent";e.target.style.borderColor="#f8efe625"}}>{t("retourLogin")}</button>
@@ -2596,7 +2638,7 @@ export default function App() {
           <div className="loginshift" style={{minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"40px min(40px, 6vw)",position:"relative",zIndex:1}}>
             <div style={{textAlign:"center",marginBottom:40}}>
               <img loading="lazy" src={LOGO} alt="Minuë" style={{width:"min(84px, 21vw)",height:"min(84px, 21vw)",objectFit:"contain",borderRadius:10,marginBottom:20,marginTop:10,opacity:0.95}} />
-              <div style={{fontSize:"min(40px, 9vw)",fontFamily:DP,color:"#f8efe6",fontWeight:300,fontStyle:"italic",lineHeight:1.15,marginBottom:10}}>{t("bienvenidaLogin")}</div>
+              <div style={{fontSize:"min(40px, 9vw)",fontFamily:DP,color:"#f8efe6",fontWeight:500,fontStyle:"italic",lineHeight:1.15,marginBottom:10}}>{t("bienvenidaLogin")}</div>
               <div style={{fontSize:"min(13px, 3.6vw)",fontFamily:BD,color:"#f8efe670",lineHeight:1.7,letterSpacing:0.3,maxWidth:300,margin:"0 auto"}}>{t("accedeEspacio")}</div>
             </div>
             <div style={{width:"min(360px, 85vw)"}}>
@@ -2611,7 +2653,7 @@ export default function App() {
               </div>
               <button onClick={doLogin} style={{width:"100%",padding:"16px 0",background:"#f8efe6",color:CL.dk,border:"none",borderRadius:4,fontSize:12,fontFamily:BD,fontWeight:500,cursor:"pointer",letterSpacing:2,textTransform:"uppercase",transition:"all 0.3s"}} onMouseEnter={e => e.target.style.opacity="0.9"} onMouseLeave={e => e.target.style.opacity="1"}>{t("connexion")}</button>
               <div style={{marginTop:32,background:"linear-gradient(135deg, rgba(196,149,106,0.10), rgba(196,149,106,0.04))",border:"1px solid rgba(196,149,106,0.35)",borderRadius:14,padding:"20px 22px",textAlign:"center"}}>
-                <div style={{fontSize:14,fontFamily:DP,fontStyle:"italic",color:"#f8efe6",marginBottom:4}}>{t("noTienesCuenta")}</div>
+                <div style={{fontSize:14,fontFamily:DP,fontStyle:"italic",color:"#f8efe6",marginBottom:4,fontWeight:600}}>{t("noTienesCuenta")}</div>
                 <div style={{fontSize:10.5,fontFamily:BD,color:"#f8efe670",lineHeight:1.6,marginBottom:14}}>{t("uneteBoutiques")}</div>
                 <button onClick={() => { setRegisterMode(true); setLoginErr(""); }} style={{width:"100%",padding:"13px 0",background:"linear-gradient(135deg,#c4956a,#d4a030)",color:CL.dk,border:"none",borderRadius:24,fontSize:12,fontFamily:BD,fontWeight:700,cursor:"pointer",letterSpacing:1,transition:"all 0.25s",boxShadow:"0 4px 16px rgba(196,149,106,0.25)"}} onMouseEnter={e => e.target.style.transform="translateY(-1px)"} onMouseLeave={e => e.target.style.transform="none"}>{t("solliciterAcces")} →</button>
               </div>
@@ -2634,7 +2676,7 @@ export default function App() {
                 </div>
               </div>}
               <div style={{textAlign:"center",marginBottom:36}}>
-                <div style={{fontSize:"min(26px, 6vw)",fontFamily:DP,color:CL.dk,fontWeight:300,fontStyle:"italic"}}>{({fr:"Entrez dans l'univers Minuë",es:"Entra en el mundo Minuë",en:"Enter the Minuë world",it:"Entra nel mondo Minuë"})[lang]||"Enter the Minuë world"}</div>
+                <div style={{fontSize:"min(26px, 6vw)",fontFamily:DP,color:CL.dk,fontWeight:500,fontStyle:"italic"}}>{({fr:"Entrez dans l'univers Minuë",es:"Entra en el mundo Minuë",en:"Enter the Minuë world",it:"Entra nel mondo Minuë"})[lang]||"Enter the Minuë world"}</div>
                 <div style={{width:30,height:1,background:CL.dk+"18",margin:"14px auto"}} />
                 <div style={{fontSize:12,fontFamily:BD,color:CL.dk+"50",lineHeight:1.6}}>{t("solicitudSub")}</div>
               </div>
@@ -2969,7 +3011,7 @@ export default function App() {
   const renderModelCard = (modelName, variants) => {
     const first = variants.find(v => v.imageUrl) || variants[0];
     const isAcetato = first.col === "Acetato";
-    const displayPrice = (isAcetato || first.fixedPrice > 0) ? (first.fixedPrice || ACETATO_PRICE) : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 26.90);
+    const displayPrice = (isAcetato || first.fixedPrice > 0) ? (first.fixedPrice || ACETATO_PRICE) : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 24.90);
     const totalStock = variants.reduce((s,v) => s + v.stock, 0);
     const inCartCount = variants.reduce((s,v) => s + (cart[v.id]||0), 0);
     const tags = [...new Set(variants.flatMap(v => v.tags||[]))];
@@ -2978,7 +3020,7 @@ export default function App() {
     return (
       <div key={modelName} className="mcard" style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:12,overflow:"hidden",cursor:"pointer"}} onClick={() => { setModal("viewModel"); setEd({model:modelName, variants}); }}>
         <div style={{height:"min(192px, 45vw)",background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",fontSize:36,position:"relative",color:C.ln,fontFamily:DP,letterSpacing:2,overflow:"hidden"}}>
-          {first.imageUrl ? <img loading="lazy" src={first.imageUrl} alt={modelName} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale("+imgScale(modelName)+")",transformOrigin:"center"}} /> : "MINUË"}
+          {first.imageUrl ? <img loading="lazy" src={thumb(first.imageUrl)} alt={modelName} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale("+imgScale(modelName)+")",transformOrigin:"center"}} /> : "MINUË"}
           <span style={{position:"absolute",top:8,left:8,fontSize:11,color:isAcetato?"#7a5c3a":first.col==="Icons"?"#b8860b":C.gr,fontFamily:BD,background:isAcetato?"#e8d5c0":first.col==="Icons"?"#f5ecd8":"rgba(255,255,255,0.85)",padding:"2px 7px",borderRadius:3,fontWeight:500}}>{first.col}</span>
           {tags.length > 0 && <div style={{position:"absolute",bottom:8,left:8,display:"flex",gap:3}}>
             {tags.filter(tg => tg !== "icons").map(tg => tagConf[tg] ? <span key={tg} style={{fontSize:10,fontFamily:BD,fontWeight:700,color:"#fff",background:tagConf[tg].c,padding:"2px 6px",borderRadius:3,textTransform:"uppercase",letterSpacing:0.3}}>{tagConf[tg].l}</span> : null)}
@@ -3007,14 +3049,14 @@ export default function App() {
   const renderCard = (p) => {
     const inCart = cart[p.id] > 0;
     const isAcetato = p.col === "Acetato";
-    const displayPrice = (isAcetato || p.fixedPrice > 0) ? (p.fixedPrice || ACETATO_PRICE) : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 26.90);
+    const displayPrice = (isAcetato || p.fixedPrice > 0) ? (p.fixedPrice || ACETATO_PRICE) : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 24.90);
     const cq = getCardQty(p.id);
     const tags = p.tags || [];
     const tagConf = {top:{l:t("topVenta"),c:"#c4956a"},new:{l:t("nuevo"),c:"#8e44ad"},rec:{l:t("recomendado"),c:"#722f37"},icons:{l:"Icons",c:"#b8860b"},privee:{l:"Privée",c:"#18332f"}};
     return (
       <div key={p.id} className="mcard" style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:14,overflow:"hidden",boxShadow:"0 2px 12px rgba(24,51,47,0.05)"}}>
         <div style={{height:"min(208px, 48vw)",background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",fontSize:36,position:"relative",color:C.ln,fontFamily:DP,letterSpacing:2,overflow:"hidden"}}>
-          {p.imageUrl ? <img loading="lazy" src={p.imageUrl} alt={p.model+" "+p.color} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale("+imgScale(p.model)+")",transformOrigin:"center"}} /> : "MINUË"}
+          {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} alt={p.model+" "+p.color} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale("+imgScale(p.model)+")",transformOrigin:"center"}} /> : "MINUË"}
           {p.stock === 0 && (role === "client" || role === "distributor") && <div style={{position:"absolute",inset:0,background:"rgba(255,255,255,0.55)",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{fontSize:11,fontFamily:BD,fontWeight:800,color:C.dk,background:"rgba(255,255,255,0.95)",padding:"5px 14px",borderRadius:20,letterSpacing:1.5,border:"1px solid "+C.ln}}>{t("agotadoLabel")}</span></div>}
           <span style={{position:"absolute",top:8,left:8,fontSize:11,color:isAcetato?"#7a5c3a":C.gr,fontFamily:BD,background:isAcetato?"#e8d5c0":"rgba(255,255,255,0.85)",padding:"2px 7px",borderRadius:3,fontWeight:500}}>{p.col}</span>
           <span style={{position:"absolute",top:8,right:8,fontSize:11,fontFamily:BD,color:"#fff",background:p.stock<5?C.rd:p.stock<10?C.yl:C.gn,width:26,height:26,borderRadius:13,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700}}>{p.stock}</span>
@@ -3028,7 +3070,7 @@ export default function App() {
         </div>
         <div style={{padding:"12px 14px",background:darkMode?C.bg2:"#faf6f1"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline"}}>
-            <span style={{fontSize:14,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.model}</span>
+            <span style={{fontSize:14,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</span>
             <span style={{fontSize:14,fontWeight:600,fontFamily:BD,color:C.dk}}>{fmt(displayPrice)} €</span>
           </div>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginTop:2}}>
@@ -3085,7 +3127,7 @@ export default function App() {
             onMouseEnter={e => e.currentTarget.style.boxShadow="0 4px 16px rgba(24,51,47,0.12)"}
             onMouseLeave={e => e.currentTarget.style.boxShadow="none"}>
             <div style={{height:"min(180px, 42vw)",background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",position:"relative",overflow:"hidden"}}>
-              {mainColor.imageUrl ? <img loading="lazy" src={mainColor.imageUrl} alt={mg.model} style={{width:"100%",height:"100%",objectFit:"contain",padding:10}} /> : <span style={{fontSize:32,color:C.ln,fontFamily:DP}}>MINUË</span>}
+              {mainColor.imageUrl ? <img loading="lazy" src={thumb(mainColor.imageUrl)} alt={mg.model} style={{width:"100%",height:"100%",objectFit:"contain",padding:10}} /> : <span style={{fontSize:32,color:C.ln,fontFamily:DP}}>MINUË</span>}
               <span style={{position:"absolute",top:8,left:8,fontSize:11,color:isAcetato?"#7a5c3a":C.gr,fontFamily:BD,background:isAcetato?"#e8d5c0":"rgba(255,255,255,0.9)",padding:"2px 7px",borderRadius:3,fontWeight:500}}>{mg.col}</span>
               {[...mg.tags].filter(tg => tagConf[tg]).length > 0 && <div style={{position:"absolute",bottom:8,left:8,display:"flex",gap:3}}>
                 {[...mg.tags].map(tg => tagConf[tg] ? <span key={tg} style={{fontSize:10,fontFamily:BD,fontWeight:700,color:"#fff",background:tagConf[tg].c,padding:"2px 6px",borderRadius:3,textTransform:"uppercase"}}>{tagConf[tg].l}</span> : null)}
@@ -3094,7 +3136,7 @@ export default function App() {
             </div>
             <div style={{padding:"12px 14px",background:darkMode?C.bg2:"#faf6f1"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                <span style={{fontSize:15,fontWeight:500,fontFamily:DP,color:C.dk}}>{mg.model}</span>
+                <span style={{fontSize:15,fontWeight:600,fontFamily:DP,color:C.dk}}>{mg.model}</span>
                 {minStock > 0 && minStock < 5 && <span style={{fontSize:11,fontFamily:BD,color:"#c47a00",fontWeight:500,opacity:0.8}}>{t("stockBajoLabel")}: {minStock}</span>}
               </div>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:4}}>
@@ -3107,7 +3149,7 @@ export default function App() {
               {/* Color dots preview */}
               <div style={{display:"flex",gap:4,marginTop:8,flexWrap:"wrap"}}>
                 {mg.colors.slice(0,6).map((c,i) => <div key={i} style={{width:20,height:20,borderRadius:10,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                  {c.imageUrl ? <img loading="lazy" src={c.imageUrl} style={{width:"100%",height:"100%",objectFit:"cover"}} /> : <div style={{width:"100%",height:"100%",background:C.bg}} />}
+                  {c.imageUrl ? <img loading="lazy" src={thumb(c.imageUrl)} style={{width:"100%",height:"100%",objectFit:"cover"}} /> : <div style={{width:"100%",height:"100%",background:C.bg}} />}
                 </div>)}
                 {mg.colors.length > 6 && <span style={{fontSize:11,fontFamily:BD,color:C.gr,display:"flex",alignItems:"center"}}>+{mg.colors.length-6}</span>}
               </div>
@@ -3227,7 +3269,9 @@ export default function App() {
     const ship = o.shippingCost > 0 ? o.shippingCost : 0;
     const pTax = o.taxRate != null ? o.taxRate : defaultTax(cl);
     const pTaxAmt = (discounted + ship) * pTax / 100;
-    const grandTotal = discounted + ship + pTaxAmt;
+    const pRE = hasRE(cl) && pTax > 0 ? RE_RATE : 0;
+    const pREAmt = (discounted + ship) * pRE / 100;
+    const grandTotal = discounted + ship + pTaxAmt + pREAmt;
     const totalUnits = lines.reduce((s,l) => s + (l.qty||0), 0);
     const rowsHtml = !lines.length ? `<tr><td colspan="2" style="padding:9px 12px;border-bottom:1px solid #eee;font-weight:600;color:#18332f">Pedido ${o.id}</td><td style="padding:9px 12px;border-bottom:1px solid #eee;text-align:center">${o.items||""}</td><td></td><td style="padding:9px 12px;border-bottom:1px solid #eee;text-align:right;font-weight:600">${fmtN(subtotal)} €</td></tr>` : lines.map(l => `<tr>
       <td style="padding:9px 12px;border-bottom:1px solid #eee;font-weight:600;color:#18332f">${l.model||""}</td>
@@ -3278,6 +3322,7 @@ export default function App() {
           ${saved > 0.001 ? '<tr><td style="color:#a06a2c">Descuento</td><td style="text-align:right;color:#a06a2c">− '+fmtN(saved)+' €</td></tr>' : ''}
           ${ship > 0 ? '<tr><td>Envío</td><td style="text-align:right">'+fmtN(ship)+' €</td></tr>' : ''}
           <tr><td>IVA ${pTax}%</td><td style="text-align:right">${fmtN(pTaxAmt)} €</td></tr>
+          ${pRE ? '<tr><td>Recargo de equivalencia '+String(pRE).replace(".",",")+'%</td><td style="text-align:right">'+fmtN(pREAmt)+' €</td></tr>' : ''}
           <tr class="grand"><td>TOTAL</td><td style="text-align:right">${fmtN(grandTotal)} €</td></tr>
         </table>
         ${pTax === 0 && !isESclient(cl) ? '<div style="font-size:11px;color:#555;margin-top:8px">Autoliquidation · Inversión del sujeto pasivo (art. 196 Directiva 2006/112/CE)'+(cl.taxId?' · VAT '+cl.taxId:'')+'</div>' : ''}
@@ -3314,7 +3359,7 @@ export default function App() {
       .page { padding: 16mm 18mm; max-width: 210mm; margin: 0 auto; }
       @media print { .page { padding: 0; } }
       .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #18332f; padding-bottom: 18px; margin-bottom: 26px; }
-      .brand { font-size: 30px; font-weight: 300; letter-spacing: 4px; color: #18332f; font-style: italic; }
+      .brand { font-size: 30px; font-weight: 500; letter-spacing: 4px; color: #18332f; font-style: italic; }
       .brand-sub { font-size: 10px; letter-spacing: 3px; color: #b8860b; font-weight: 700; margin-top: 2px; }
       .doc-title { text-align: right; }
       .doc-title h1 { font-size: 22px; color: #18332f; margin: 0 0 4px; letter-spacing: 2px; }
@@ -3521,7 +3566,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       <div style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.45)",backdropFilter:"blur(3px)",WebkitBackdropFilter:"blur(3px)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200}} onClick={() => setModal(null)}>
         <div style={{background:C.wh,padding:"24px 20px",borderRadius:16,width:"100%",maxWidth:480,maxHeight:"90vh",overflow:"auto",margin:"0 16px",boxShadow:"0 24px 70px rgba(24,51,47,0.35)",animation:"modalIn .22s ease"}} onClick={e => e.stopPropagation()}>
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:20}}>
-            <h2 style={{fontSize:18,fontWeight:400,fontFamily:DP,color:C.dk,margin:0}}>{titles[modal] || ""}</h2>
+            <h2 style={{fontSize:18,fontWeight:500,fontFamily:DP,color:C.dk,margin:0}}>{titles[modal] || ""}</h2>
             <button onClick={() => setModal(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:C.gr}}>x</button>
           </div>
 
@@ -3598,6 +3643,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   ))}
                 </div>
               </div>
+              <label style={{display:"flex",alignItems:"center",gap:8,margin:"4px 0 12px",padding:"10px 12px",background:C.bg,border:"1px solid "+C.ln,borderRadius:6,cursor:"pointer",fontFamily:BD,fontSize:12,color:C.dk}}><input type="checkbox" checked={hasRE(ed)} onChange={e => setEd(p => ({...p, notes: withRE(p.notes, e.target.checked)}))} style={{width:16,height:16,accentColor:C.dk}} /><span><b>Recargo de equivalencia</b> (+5,2 % en la factura) <span style={{color:C.gr}}>· tiendas en España que tributan en este régimen</span></span></label>
               <div style={{background:C.bg,border:"1px solid "+C.ln,borderRadius:6,padding:14,marginBottom:12}}>
                 <div style={{fontSize:12,fontFamily:BD,color:C.dk,fontWeight:700,marginBottom:10}}>{t("donneesBancaires")}</div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"0 10px"}}>
@@ -3663,7 +3709,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
               <div style={{marginBottom:14}}>
                 <div style={{fontSize:11,color:C.gr,fontFamily:BD,marginBottom:4}}>{t("notesComm")}</div>
-                <textarea value={ed.notes || ""} onChange={e => setEd(p => ({...p, notes: e.target.value}))} rows={2} style={{width:"100%",padding:10,border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:12,background:C.bg,color:C.dk,boxSizing:"border-box",resize:"vertical"}} />
+                <textarea value={withRE(ed.notes, false)} onChange={e => setEd(p => ({...p, notes: withRE(e.target.value, hasRE(p))}))} rows={2} style={{width:"100%",padding:10,border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:12,background:C.bg,color:C.dk,boxSizing:"border-box",resize:"vertical"}} />
               </div>
             </>}
 
@@ -3707,6 +3753,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 </div>
               ))}
             </div>
+            <label style={{display:"flex",alignItems:"center",gap:8,margin:"4px 0 12px",padding:"10px 12px",background:C.wh,border:"1px solid "+C.ln,borderRadius:6,cursor:"pointer",fontFamily:BD,fontSize:12,color:C.dk}}><input type="checkbox" checked={hasRE(ed)} onChange={e => setEd(p => ({...p, notes: withRE(p.notes, e.target.checked)}))} style={{width:16,height:16,accentColor:C.dk}} /><span><b>Recargo de equivalencia</b> (+5,2 % en la factura) <span style={{color:C.gr}}>· tiendas en España que tributan en este régimen</span></span></label>
             <Btn onClick={() => { if (role === "distributor" && !user.co) { toast("⚠ "+t("perfilSinEmpresaAviso"), "error"); return; } if(ed.name){const fromCart = ed._fromCart; const nc = {...ed, id: Date.now(), orders:0, total:0, status:"prospect", channel: role==="distributor"?distLabel:"Direct", customPrice:0, earlyPay:false}; delete nc._fromCart; setClients(p => [...p, nc]); dbSaveClient(nc); if(fromCart && role==="distributor"){ setCartCl(nc.name); } toast(t("clienteCreado")); setModal(null);} }} style={{width:"100%",marginTop:8}}>{t("enregistrer")}</Btn>
           </>}
 
@@ -3723,19 +3770,19 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 {/* LEFT: Image */}
                 <div style={{flex:"1 1 260px",minWidth:200}}>
                   <div style={{height:"clamp(300px, 46vh, 440px)",background:C.wh,borderRadius:10,border:"1px solid "+C.ln,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:10,position:"relative",cursor:sel.imageUrl?"zoom-in":"default"}} onClick={() => { if(sel.imageUrl) setZoomImg({url:sel.imageUrl, label:sel.model+" "+sel.color}); }}>
-                    {sel.imageUrl ? <><img loading="lazy" src={sel.imageUrl} alt={sel.model+" "+sel.color} style={{width:"100%",height:"100%",objectFit:"contain",padding:4}} /><div style={{position:"absolute",bottom:8,right:8,background:"rgba(24,51,47,0.7)",color:"#f8efe6",borderRadius:6,width:26,height:26,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}}>⤢</div></> : <span style={{fontSize:40,color:C.ln,fontFamily:DP}}>MINUË</span>}
+                    {sel.imageUrl ? <><img loading="lazy" src={thumb(sel.imageUrl, 1200)} alt={sel.model+" "+sel.color} style={{width:"100%",height:"100%",objectFit:"contain",padding:4}} /><div style={{position:"absolute",bottom:8,right:8,background:"rgba(24,51,47,0.7)",color:"#f8efe6",borderRadius:6,width:26,height:26,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}}>⤢</div></> : <span style={{fontSize:40,color:C.ln,fontFamily:DP}}>MINUË</span>}
                   </div>
                   {/* Color thumbnails */}
                   <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
                     {colors.map((c,i) => <div key={i} onClick={() => setSelectedColorIdx(i)} style={{width:48,height:48,borderRadius:6,border:selectedColorIdx===i?"2px solid "+C.dk:"1px solid "+C.ln,overflow:"hidden",cursor:"pointer",background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",transition:"border 0.2s"}}>
-                      {c.imageUrl ? <img loading="lazy" src={c.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:2}} /> : <span style={{fontSize:6,color:C.gr,fontFamily:BD}}>—</span>}
+                      {c.imageUrl ? <img loading="lazy" src={thumb(c.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:2}} /> : <span style={{fontSize:6,color:C.gr,fontFamily:BD}}>—</span>}
                     </div>)}
                   </div>
                 </div>
                 {/* RIGHT: Info + colors */}
                 <div style={{flex:"1 1 240px",minWidth:200}}>
                   <div style={{fontSize:11,fontFamily:BD,color:isAcetato?"#7a5c3a":C.gr,background:isAcetato?"#e8d5c0":C.bg,padding:"3px 10px",borderRadius:10,display:"inline-block",marginBottom:8,fontWeight:500}}>{mg.col}</div>
-                  <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:C.dk,marginBottom:2}}>{mg.model}</div>
+                  <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk,marginBottom:2}}>{mg.model}</div>
                   <div style={{fontSize:13,fontFamily:BD,color:C.gr,marginBottom:4}}>{sel.color}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr2,marginBottom:12}}>{sel.sku}</div>
                   <div style={{display:"flex",gap:16,marginBottom:12}}>
@@ -3768,7 +3815,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                       const inCart = cart[c.id]>0;
                       return <div key={c.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 10px",borderRadius:6,marginBottom:4,background:selectedColorIdx===i?C.dk+"08":inCart?C.gn+"08":"transparent",border:"1px solid "+(selectedColorIdx===i?C.dk+"20":inCart?C.gn+"20":"transparent"),cursor:"pointer"}} onClick={() => setSelectedColorIdx(i)}>
                         <div style={{width:32,height:32,borderRadius:4,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0,background:C.wh}}>
-                          {c.imageUrl ? <img loading="lazy" src={c.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
+                          {c.imageUrl ? <img loading="lazy" src={thumb(c.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
                         </div>
                         <div style={{flex:1}}>
                           <div style={{fontSize:12,fontFamily:BD,color:C.dk,fontWeight:selectedColorIdx===i?600:400}}>{c.color}</div>
@@ -3804,17 +3851,17 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
 
           {modal === "editSt" && <>
             {ed.imageUrl && <div style={{height:118,background:C.wh,borderRadius:6,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14,border:"1px solid "+C.ln,overflow:"hidden",position:"relative"}}>
-              <img loading="lazy" src={ed.imageUrl} alt={ed.model} style={{maxWidth:"100%",maxHeight:"100%",objectFit:"contain",padding:6,opacity:ed.active===false?0.4:1}} />
+              <img loading="lazy" src={thumb(ed.imageUrl)} alt={ed.model} style={{maxWidth:"100%",maxHeight:"100%",objectFit:"contain",padding:6,opacity:ed.active===false?0.4:1}} />
               {ed.active === false && <div style={{position:"absolute",top:8,right:8,background:"#666",color:"#fff",padding:"3px 10px",borderRadius:3,fontSize:11,fontFamily:BD,fontWeight:700,letterSpacing:1}}>OCULTO</div>}
             </div>}
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16,flexWrap:"wrap",gap:8}}>
-              <div style={{fontSize:15,fontFamily:DP,color:C.dk,fontWeight:500}}>{ed.model} - {ed.color}</div>
+              <div style={{fontSize:15,fontFamily:DP,color:C.dk,fontWeight:600}}>{ed.model} - {ed.color}</div>
               {ed.active === false && <span style={{fontSize:11,fontFamily:BD,fontWeight:700,color:"#666",background:"#66666615",padding:"3px 10px",borderRadius:3,letterSpacing:1}}>OCULTO PARA TIENDAS</span>}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:16}}>
               <div style={{background:C.bg,border:"1px solid "+C.ln,borderRadius:6,padding:14,textAlign:"center"}}>
                 <div style={{fontSize:11,color:C.gr,fontFamily:BD,marginBottom:4}}>{t("stockActuel")}</div>
-                <div style={{fontSize:24,fontWeight:300,fontFamily:DP,color:parseInt(ed.stock)<10?C.yl:C.gn}}>{ed.stock}</div>
+                <div style={{fontSize:24,fontWeight:500,fontFamily:DP,color:parseInt(ed.stock)<10?C.yl:C.gn}}>{ed.stock}</div>
               </div>
               <div>
                 <div style={{fontSize:11,color:C.gr,fontFamily:BD,marginBottom:4}}>{t("nouveauStock")}</div>
@@ -3910,7 +3957,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
               {(ed.lines||[]).map((l,i) => <div key={l.sku} style={{display:"flex",alignItems:"center",gap:6,padding:"6px 10px",borderBottom:"1px solid "+C.bg2,background:l._order>0?(l.stock===0?C.rd+"06":l._manual?"#8e44ad08":C.bl+"04"):"transparent"}}>
                 <div style={{width:32,height:32,borderRadius:3,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                  {l.imageUrl ? <img loading="lazy" src={l.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
+                  {l.imageUrl ? <img loading="lazy" src={thumb(l.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
                 </div>
                 <div style={{flex:1,minWidth:0}}>
                   <span style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{l.model} </span>
@@ -4106,7 +4153,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   const newOrder = {id:orderId, client:clientName, dist:ed.dist||"Direct", date:new Date().toLocaleDateString("fr-FR"), items:edQty, total:finalT, comm:ed.dist!=="Direct"&&ed.dist!=="Faire"?finalT*distRate(ed.dist):0, status:"confirmed", pay:"pending", track:"", lines:lns, clientNotes: ed.clientNotes||"", shippingOverride: ed.shippingOverride||"", preferredDate: ed.preferredDate||"", payMethod: ed.payMethod||"", discountType: ed.discountType||"none", discount: ed.discount||0, discountReason: ed.discountReason||"", subtotal};
                   setOrders(p => [newOrder, ...p]);
                   logOrderChange(orderId, "Pedido creado por "+role, "Cliente: "+clientName+" · "+edQty+" uds · "+fmt(finalT)+" €"+(ed.discountType!=="none"?" · Descuento "+(ed.discountType==="pct"?ed.discount+"%":fmt(ed.discount)+"€"):""));
-                  if (dbReady) { try { const {data:co, error:oErr} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:ed.dist||"Direct", total:finalT, items_count:edQty, commission:newOrder.comm||0, status:"confirmed", payment:"pending", notes_client:[ed.clientNotes||"", ed.preferredDate?"Fecha preferida: "+ed.preferredDate:""].filter(Boolean).join(" · ")||null, payment_method:ed.payMethod||null}).select().single(); if (oErr) { toast("⚠ "+oErr.message, "error"); } if(co) { setOrders(p => p.map(o => o.id === orderId ? {...o, dbId:co.id} : o)); const {error:lErr} = await supabase.from("order_lines").insert(lns.map(l => ({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}))); if (lErr) toast("⚠ "+lErr.message, "error"); } } catch(e){ toast("⚠ "+(e?.message||e), "error"); } }
+                  if (dbReady) { try { const {data:co, error:oErr} = await supabase.from("orders").insert({order_number:orderId, client_name:clientName, distributor:ed.dist||"Direct", total:finalT, items_count:edQty, commission:newOrder.comm||0, status:"confirmed", payment:"pending", notes_client:[ed.clientNotes||"", ed.preferredDate?"Fecha preferida: "+ed.preferredDate:""].filter(Boolean).join(" · ")||null, payment_method:ed.payMethod||null}).select().single(); if (oErr) { toast("⚠ "+oErr.message, "error"); } if(co) { setOrders(p => p.map(o => o.id === orderId ? {...o, dbId:co.id} : o)); const {error:lErr} = await supabase.from("order_lines").insert(lns.map(l => ({order_id:co.id, model:l.model, color:l.color, sku:l.sku, quantity:l.qty, unit_price:l.price, collection:l.col||""}))); if (lErr) toast("⚠ "+lErr.message, "error"); notifyEvent({type:"order", event:"new", order:orderId}); } } catch(e){ toast("⚠ "+(e?.message||e), "error"); } }
                   setModal(null);
                 }} style={{width:"100%"}}>✓ Crear pedido ({edQty} uds · {fmt(finalT)} €)</Btn>
               </>;
@@ -4463,7 +4510,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:8}}>
               <Btn ghost onClick={() => downloadProforma(orders[ed.idx] || ed)}>📄 Proforma</Btn>
-              <Btn ghost onClick={() => { const o = orders[ed.idx] || ed; const cl = clients.find(c => c.name === o.client) || {}; const tx = o.taxRate != null ? o.taxRate : defaultTax(cl); mailDoc(o, "proforma", o.id, ((o.total||0)+(o.shippingCost||0))*(1+tx/100)); }}>✉ Enviar proforma</Btn>
+              <Btn ghost onClick={() => { const o = orders[ed.idx] || ed; const cl = clients.find(c => c.name === o.client) || {}; const tx = o.taxRate != null ? o.taxRate : defaultTax(cl); mailDoc(o, "proforma", o.id, ((o.total||0)+(o.shippingCost||0))*(1+(tx+(hasRE(cl)&&tx>0?RE_RATE:0))/100)); }}>✉ Enviar proforma</Btn>
               <Btn ghost onClick={() => { const o = orders[ed.idx] || ed; setEd({...o}); setModal("viewInv"); }}>🧾 {(orders[ed.idx]||{}).invoiceNumber ? "Factura "+orders[ed.idx].invoiceNumber : "Emitir factura"}</Btn>
               <Btn ghost onClick={() => downloadAlbaran(ed)}>📦 {t("descargarAlbaran")}</Btn>
             </div>
@@ -4474,7 +4521,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           {/* VIEW MODEL */}
           {modal === "viewModel" && ed.variants && <>
             <div style={{display:"flex",gap:14,alignItems:"center",marginBottom:16}}>
-              {(() => { const first = ed.variants.find(v => v.imageUrl) || ed.variants[0]; return first.imageUrl ? <img loading="lazy" src={first.imageUrl} alt={ed.model} style={{width:80,height:80,objectFit:"contain",borderRadius:6,border:"1px solid "+C.ln}} /> : <div style={{width:80,height:80,borderRadius:6,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:18,color:C.ln,border:"1px solid "+C.ln}}>MINUË</div>; })()}
+              {(() => { const first = ed.variants.find(v => v.imageUrl) || ed.variants[0]; return first.imageUrl ? <img loading="lazy" src={thumb(first.imageUrl)} alt={ed.model} style={{width:80,height:80,objectFit:"contain",borderRadius:6,border:"1px solid "+C.ln}} /> : <div style={{width:80,height:80,borderRadius:6,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:18,color:C.ln,border:"1px solid "+C.ln,fontWeight:500}}>MINUË</div>; })()}
               <div>
                 <div style={{fontSize:22,fontFamily:DP,color:C.dk,fontWeight:600}}>{ed.model}</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:4}}>{ed.variants[0].col} · {ed.variants.length} {t("couleurs")} · {ed.variants.reduce((s,v) => s+v.stock,0)} {t("stockDisponible")}</div>
@@ -4483,7 +4530,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div style={{display:"flex",flexDirection:"column",gap:6,maxHeight:"50vh",overflowY:"auto"}}>
               {ed.variants.map(v => {
                 const isAcetato = v.col === "Acetato";
-                const price = isAcetato ? v.fixedPrice : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 26.90);
+                const price = isAcetato ? v.fixedPrice : (customPrice > 0 ? customPrice : essentialCount > 0 ? essentialUnitPrice : 24.90);
                 const cq = getCardQty(v.id);
                 return (
                   <div key={v.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:cart[v.id]>0?C.gn+"08":C.bg,border:"1px solid "+(cart[v.id]>0?C.gn+"30":C.ln),borderRadius:6}}>
@@ -4597,7 +4644,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   const sv = servedOf(l); const pend = pendingOf(l); const canc = cancelledOf(l); const prod = products.find(p => p.model===l.model && p.color===l.color);
                   return (
                   <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 12px",borderBottom:"1px solid "+C.bg2,fontSize:12,fontFamily:BD}}>
-                    <div style={{width:34,height:34,borderRadius:7,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP}}>M</span>}</div>
+                    <div style={{width:34,height:34,borderRadius:7,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP,fontWeight:600}}>M</span>}</div>
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{fontWeight:600,color:C.dk}}>{l.model} <span style={{color:C.gr,fontWeight:400}}>{l.color}</span></div>
                       {isPartial && (pend>0||canc>0) && <div style={{fontSize:11,fontFamily:BD,marginTop:2}}>
@@ -4814,7 +4861,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const exists = ed.lines.find(l => l.model===p.model && l.color===p.color);
                 let nl;
                 if (exists) { nl = ed.lines.map(l => (l.model===p.model && l.color===p.color) ? {...l, qty:l.qty+2, qtyServed:null} : l); }
-                else { const unitPrice = activeClient && activeClient.customPrice>0 ? activeClient.customPrice : (p.col==="Acetato"?p.fixedPrice:(essentialUnitPrice||26.90)); nl = [...ed.lines, {model:p.model, color:p.color, sku:p.sku, qty:2, price:unitPrice, col:p.col, qtyServed:null, lineStatus:"complete"}]; }
+                else { const unitPrice = activeClient && activeClient.customPrice>0 ? activeClient.customPrice : (p.col==="Acetato"?p.fixedPrice:(essentialUnitPrice||24.90)); nl = [...ed.lines, {model:p.model, color:p.color, sku:p.sku, qty:2, price:unitPrice, col:p.col, qtyServed:null, lineStatus:"complete"}]; }
                 const ni = nl.reduce((s,x)=>s+x.qty,0); const nt = nl.reduce((s,x)=>s+x.qty*x.price,0);
                 setEd(prev => ({...prev, lines:nl, items:ni, total:nt})); sel.value=""; toast(t("anadidoAlPedido"));
               }} style={{width:"100%"}}>+ {t("anadir")}</Btn>
@@ -4866,7 +4913,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             {(ed.recLines||[]).length > 0 && <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:10,marginBottom:12,overflow:"hidden",maxHeight:280,overflowY:"auto"}}>
               {(ed.recLines||[]).map((l, i) => { const prod = products.find(p => (l.sku && p.sku === l.sku) || (p.model === l.model && p.color === l.color)); return (
                 <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",borderBottom:"1px solid "+C.bg2,fontSize:12,fontFamily:BD}}>
-                  <div style={{width:30,height:30,borderRadius:6,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:6,color:C.ln}}>M</span>}</div>
+                  <div style={{width:30,height:30,borderRadius:6,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:6,color:C.ln}}>M</span>}</div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{fontWeight:600,color:C.dk}}>{l.model} <span style={{color:C.gr,fontWeight:400}}>{l.color}</span></div>
                     {prod && <div style={{fontSize:11,color:C.gr}}>{t("stockActual")}: {prod.stock} → <span style={{color:C.gn,fontWeight:700}}>{(prod.stock||0)+(parseInt(l.qty)||0)}</span></div>}
@@ -5015,7 +5062,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
 
           {/* EDIT USER */}
           {modal === "editUser" && <>
-            <div style={{fontSize:15,fontFamily:DP,color:C.dk,fontWeight:500,marginBottom:4}}>{ed.name}</div>
+            <div style={{fontSize:15,fontFamily:DP,color:C.dk,fontWeight:600,marginBottom:4}}>{ed.name}</div>
             <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginBottom:16}}>{ed.email} - {ed.role === "distributor" ? t("distributeur") : t(ed.role)}</div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0 12px"}}>
               <div style={{marginBottom:12}}>
@@ -5278,7 +5325,9 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             const shippingC = ed.shippingCost || 0;
             const subtotal = ed.total || 0;
             const tax = (subtotal + shippingC) * (taxRate/100);
-            const total = subtotal + shippingC + tax;
+            const reRate = hasRE(cl) && taxRate > 0 ? RE_RATE : 0;
+            const reAmt = (subtotal + shippingC) * reRate / 100;
+            const total = subtotal + shippingC + tax + reAmt;
             return <>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14,flexWrap:"wrap",gap:8}}>
               <div style={{fontSize:18,fontFamily:DP,color:C.dk,fontWeight:600}}>📄 Factura</div>
@@ -5366,7 +5415,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                     <div class="totals">
                       <div class="tot-row"><span>Subtotal</span><span>${fmt(subtotal)} €</span></div>
                       ${shippingC > 0 ? `<div class="tot-row"><span>Envío</span><span>${fmt(shippingC)} €</span></div>` : ""}
-                      <div class="tot-row"><span>IVA (${taxRate}%)</span><span>${fmt(tax)} €</span></div>${taxRate === 0 && !isESclient(cl) ? '<div style="font-size:10px;color:#666;margin-top:6px">Autoliquidation · Inversión del sujeto pasivo (art. 196 Directiva 2006/112/CE)'+(cl.taxId?' · VAT '+cl.taxId:'')+'</div>' : ''}
+                      <div class="tot-row"><span>IVA (${taxRate}%)</span><span>${fmt(tax)} €</span></div>${reRate ? `<div class="tot-row"><span>Recargo de equivalencia (5,2%)</span><span>${fmt(reAmt)} €</span></div>` : ""}${taxRate === 0 && !isESclient(cl) ? '<div style="font-size:10px;color:#666;margin-top:6px">Autoliquidation · Inversión del sujeto pasivo (art. 196 Directiva 2006/112/CE)'+(cl.taxId?' · VAT '+cl.taxId:'')+'</div>' : ''}
                       <div class="tot-row grand"><span>TOTAL</span><span>${fmt(total)} €</span></div>
                     </div>
 
@@ -5442,6 +5491,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   <span style={{color:C.gr,display:"flex",alignItems:"center",gap:6}}>IVA{ed._editMode && <input type="number" value={taxRate} onChange={e => setEd(p => ({...p, taxRate: parseFloat(e.target.value)||0}))} style={{width:50,padding:3,border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:11,background:C.wh,color:C.dk,boxSizing:"border-box"}} />} ({taxRate}%)</span>
                   <span>{fmt(tax)} €</span>
                 </div>
+                {reRate > 0 && <div style={{display:"flex",justifyContent:"space-between",fontSize:12,fontFamily:BD,marginBottom:4}}><span style={{color:C.gr}}>Recargo de equivalencia (5,2%)</span><span>{fmt(reAmt)} €</span></div>}
                 <div style={{display:"flex",justifyContent:"space-between",fontSize:14,fontFamily:DP,fontWeight:600,marginTop:6}}><span>TOTAL</span><span>{fmt(total)} €</span></div>
               </div>
               <div style={{marginTop:12,paddingTop:10,borderTop:"1px solid "+C.ln}}>
@@ -5678,7 +5728,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   return p.model.toLowerCase().includes(s) || p.color.toLowerCase().includes(s) || p.sku.toLowerCase().includes(s);
                 }).slice(0,60).map(p => <div key={p.id} onClick={() => { dbAddRecommendation(ed._recClient, p.id); }} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:6,overflow:"hidden",cursor:"pointer",position:"relative"}}>
                   <div style={{height:80,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} /> : <span style={{fontSize:14,color:C.ln,fontFamily:DP}}>MINUË</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} /> : <span style={{fontSize:14,color:C.ln,fontFamily:DP,fontWeight:600}}>MINUË</span>}
                   </div>
                   <div style={{padding:"6px 8px",background:"#faf6f1"}}>
                     <div style={{fontSize:11,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
@@ -5958,10 +6008,10 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
   const renderPromoCard = (p, i, canEdit) => (
     <div key={i} style={{background:C.wh,border:"1px solid "+(p.on?C.gn+"40":C.ln),borderRadius:6,padding:22,opacity:p.on?1:0.5,cursor:canEdit?"pointer":"default"}} onClick={() => { if(canEdit){ setModal("editPromo"); setEd({...p}); }}}>
       <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
-        <span style={{fontSize:15,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.name}</span>
+        <span style={{fontSize:15,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.name}</span>
         <Badge l={p.on?t("active"):t("inactive")} c={p.on?C.gn:C.gr} />
       </div>
-      <div style={{fontSize:24,fontWeight:300,fontFamily:DP,color:C.gn,marginBottom:6}}>{p.type==="percent"?"-"+p.disc+" %":t("cadeau")}</div>
+      <div style={{fontSize:24,fontWeight:500,fontFamily:DP,color:C.gn,marginBottom:6}}>{p.type==="percent"?"-"+p.disc+" %":t("cadeau")}</div>
       <div style={{fontSize:12,color:C.gr,fontFamily:BD}}>{(p.cond && p.cond[lang]) || (p.cond && p.cond.fr) || ""}</div>
       {canEdit && <div style={{display:"flex",gap:4,marginTop:8,flexWrap:"wrap"}}>{(p.visible||[]).map(v => <Badge key={v} l={v==="distributor"?t("distributeur"):t("client")} c={v==="distributor"?C.bl:C.gn} />)}{p.targetClients && p.targetClients.length > 0 && <span style={{fontSize:11,fontFamily:BD,color:C.bl,padding:"2px 6px",background:C.bl+"15",borderRadius:3}}>{p.targetClients.join(", ")}</span>}</div>}
     </div>
@@ -6021,10 +6071,10 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           <div style={{position:"absolute",bottom:"-50%",left:"-5%",width:300,height:300,borderRadius:"50%",background:"radial-gradient(circle, rgba(248,239,230,0.06) 0%, transparent 70%)",pointerEvents:"none"}} />
           <div style={{position:"relative"}}>
             {user.co ? <>
-              <div style={{fontSize:"min(26px, 5.5vw)",fontFamily:DP,fontWeight:400,letterSpacing:0.8,opacity:0.75,marginBottom:2}}>{t("bienvenida")}</div>
+              <div style={{fontSize:"min(26px, 5.5vw)",fontFamily:DP,fontWeight:500,letterSpacing:0.8,opacity:0.75,marginBottom:2}}>{t("bienvenida")}</div>
               <div style={{fontSize:"min(34px, 7.5vw)",fontFamily:DP,fontWeight:500,marginBottom:4,letterSpacing:0.3}}>{user.co} ✦</div>
               <div style={{fontSize:13,fontFamily:BD,color:"rgba(248,239,230,0.6)",marginBottom:6}}>{user.name.split(" ")[0]}</div>
-            </> : <div style={{fontSize:"min(30px, 6.5vw)",fontFamily:DP,fontWeight:400,marginBottom:6,letterSpacing:0.5}}>{t("bienvenida")}, {user.name} ✦</div>}
+            </> : <div style={{fontSize:"min(30px, 6.5vw)",fontFamily:DP,fontWeight:500,marginBottom:6,letterSpacing:0.5}}>{t("bienvenida")}, {user.name} ✦</div>}
             {activeClient && activeClient.status === "vip" && <div style={{marginBottom:8}}><span style={{fontSize:11,fontFamily:BD,fontWeight:800,color:"#d4a030",background:"linear-gradient(135deg,#d4a03015,#c4903a15)",padding:"4px 12px",borderRadius:5,letterSpacing:2,border:"1px solid #d4a03030"}}>★ VIP</span></div>}
             {/* Tier / savings hint line */}
             {(() => {
@@ -6064,7 +6114,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{position:"absolute",top:"-30%",right:"-8%",width:200,height:200,borderRadius:"50%",background:"radial-gradient(circle,rgba(212,160,48,0.12) 0%,transparent 70%)",pointerEvents:"none"}} />
               <div style={{position:"relative"}}>
                 {/* TODO: i18n */}
-                <div style={{fontSize:15,fontFamily:DP,fontWeight:500,marginBottom:4,letterSpacing:0.3}}>{t("desbloqueaPrecio")}</div>
+                <div style={{fontSize:15,fontFamily:DP,fontWeight:600,marginBottom:4,letterSpacing:0.3}}>{t("desbloqueaPrecio")}</div>
                 <div style={{fontSize:11.5,fontFamily:BD,color:"rgba(248,239,230,0.7)",lineHeight:1.6,marginBottom:14}}>
                   {unitsToGo > 0
                     ? <>{t("anade")} <strong style={{color:"#d4a030"}}>{unitsToGo}</strong> {t("unidadesMasPara")} <strong style={{color:CL.bg}}>{fmt(bestTier.price)} €/ud</strong> {t("mejorPrecioMayorista")}</>
@@ -6202,7 +6252,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{display:"flex",flexDirection:"column",gap:9}}>
                 {top.map((d, i) => { const prod = products.find(p => p.model===d.model && p.color===d.color); return (
                   <div key={i} style={{display:"flex",alignItems:"center",gap:10}}>
-                    <div style={{width:36,height:36,borderRadius:8,background:C.wh,border:"1px solid "+C.ln,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP}}>M</span>}</div>
+                    <div style={{width:36,height:36,borderRadius:8,background:C.wh,border:"1px solid "+C.ln,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP,fontWeight:600}}>M</span>}</div>
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{d.model} <span style={{color:C.gr,fontWeight:400}}>{d.color}</span></div>
                       <div style={{height:5,background:C.bg2,borderRadius:3,marginTop:4,overflow:"hidden"}}><div style={{height:5,width:Math.max(12,(d.qty/maxQty)*100)+"%",background:"linear-gradient(90deg,#d4a030,#c4956a)",borderRadius:3}} /></div>
@@ -6251,7 +6301,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{fontSize:10.5,fontFamily:BD,color:C.gr,marginBottom:12,lineHeight:1.5}}>{t("quizasReponerSub")}</div>
               <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4}}>
                 {restock.map(({prod, days}) => <div key={prod.id} style={{minWidth:150,maxWidth:160,flexShrink:0,background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:10}}>
-                  <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11}}>MINUË</span>}</div>
+                  <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11,fontWeight:600}}>MINUË</span>}</div>
                   <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{prod.model}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{prod.color}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:"#2471a3",marginTop:3,marginBottom:7}}>{t("haceTiempo").replace("%d", Math.floor(days/30))}</div>
@@ -6274,7 +6324,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{fontSize:10.5,fontFamily:BD,color:C.gr,marginBottom:12,lineHeight:1.5}}>{t("descubreModelosSub")}</div>
               <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4}}>
                 {pool.map(prod => <div key={prod.id} style={{minWidth:150,maxWidth:160,flexShrink:0,background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:10}}>
-                  <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11}}>MINUË</span>}</div>
+                  <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11,fontWeight:600}}>MINUË</span>}</div>
                   <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{prod.model}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:7}}>{prod.color}{(prod.tags||[]).includes("top") ? " · ★" : ""}</div>
                   <button onClick={() => setQtyPick({productId:prod.id, model:prod.model, color:prod.color, qty:2})} style={{width:"100%",padding:"6px 0",background:C.dk,color:C.bg,border:"none",borderRadius:6,fontSize:11,fontFamily:BD,fontWeight:600,cursor:"pointer"}}>+ {t("panier")}</button>
@@ -6290,7 +6340,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{fontSize:13,fontFamily:BD,fontWeight:700,color:CL.gn,marginBottom:10}}>🎉 {t("haVuelto")}</div>
               <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4}}>
                 {backInStock.map(({alert, p}) => <div key={alert.id} style={{minWidth:170,background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:10,flexShrink:0}}>
-                  <div style={{height:80,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontFamily:DP,color:C.ln}}>MINUË</span>}</div>
+                  <div style={{height:80,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontWeight:500}}>MINUË</span>}</div>
                   <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{p.model}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:8}}>{p.color}</div>
                   <div style={{display:"flex",gap:5}}>
@@ -6332,7 +6382,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4}}>
                 {newSince.map(p => <div key={p.id} onClick={() => { setView("c-cat"); setFilter(p.model); }} style={{minWidth:150,background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:10,flexShrink:0,cursor:"pointer",position:"relative"}}>
                   <span style={{position:"absolute",top:8,left:8,fontSize:10,fontFamily:BD,fontWeight:700,color:"#fff",background:"#8e44ad",padding:"2px 7px",borderRadius:3,letterSpacing:0.5,zIndex:1}}>{t("nuevo").toUpperCase()}</span>
-                  <div style={{height:80,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:18}}>MINUË</span>}</div>
+                  <div style={{height:80,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:18,fontWeight:500}}>MINUË</span>}</div>
                   <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{p.model}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{p.color}</div>
                 </div>)}
@@ -6375,9 +6425,9 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             const myOrders = orders.filter(o => (o.client === user.co || o.client === user.name) && o.dist !== "Faire");
             const totalUnits = myOrders.reduce((s,o) => s+o.items, 0);
             const totalSpent = myOrders.reduce((s,o) => s+o.total, 0);
-            const basePrice = 26.90;
+            const basePrice = 24.90;
             const savings = (totalUnits * basePrice) - totalSpent;
-            const tiers = [[10,22.90],[20,19.90],[30,18.90],[40,17.90]];
+            const tiers = [[10,21.90],[20,19.90],[30,18.90],[40,17.90]];
             const next = tiers.find(([min]) => totalUnits < min);
             const pendingPay = myOrders.filter(o => o.pay === "pending" || o.pay === "due");
             const recentPending = pendingPay.find(o => { if(!o.date) return false; const [d,m,y] = o.date.split("/"); const orderDate = new Date(y, m-1, d); return (new Date() - orderDate) < 7*86400000; });
@@ -6386,7 +6436,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {/* Next tier progress */}
               {next && customPrice === 0 && priceEssential === 0 && priceIcons === 0 && <div style={{background:"linear-gradient(135deg,"+CL.gn+"12,"+CL.gn+"06)",border:"1px solid "+CL.gn+"30",borderRadius:10,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:CL.gn,letterSpacing:1,fontWeight:600,marginBottom:4}}>{t("proximoTramoLbl")}</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk,marginBottom:6}}>{next[0]-totalUnits} uds</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk,marginBottom:6}}>{next[0]-totalUnits} uds</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginBottom:10,lineHeight:1.4}}>{t("paraPrecio")} <span style={{fontWeight:700,color:CL.gn}}>{fmt(next[1])} €{t("porUd")}</span></div>
                 <div style={{height:6,background:CL.gn+"15",borderRadius:3,overflow:"hidden"}}>
                   <div style={{height:"100%",width:Math.min(100,(totalUnits/next[0])*100)+"%",background:CL.gn,borderRadius:3}} />
@@ -6397,14 +6447,14 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {/* Savings */}
               {savings > 0 && <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:1,fontWeight:600,marginBottom:4}}>{t("hasAhorrado")}</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:CL.gn,marginBottom:6}}>{fmt(savings)} €</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:CL.gn,marginBottom:6}}>{fmt(savings)} €</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,lineHeight:1.4}}>{t("vsRetail")}<br/>{t("enUnidadesCompradas").replace("%n",String(totalUnits))}</div>
               </div>}
 
               {/* Pronto pago opportunity */}
               {recentPending && <div style={{background:"linear-gradient(135deg,#f0a020 08,#f0a02004)",border:"1px solid #f0a02030",borderRadius:10,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:"#c47a00",letterSpacing:1,fontWeight:600,marginBottom:4}}>{t("prontoPagoLbl")}</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk,marginBottom:6}}>−{fmt(recentPending.total * 0.03)} €</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk,marginBottom:6}}>−{fmt(recentPending.total * 0.03)} €</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginBottom:10,lineHeight:1.4}}>{t("prontoPagoDesc").replace("%id", recentPending.id)}</div>
                 <button onClick={() => { setModal("viewOrd"); setEd({...recentPending}); }} style={{width:"100%",padding:"7px 12px",background:"#f0a020",color:"#fff",border:"none",borderRadius:5,fontSize:11,fontFamily:BD,fontWeight:600,cursor:"pointer"}}>{t("verPedido")} →</button>
               </div>}
@@ -6437,7 +6487,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div key={p.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden",cursor:"pointer",position:"relative"}} onClick={() => { const mg = {model:p.model,col:p.col,colors:products.filter(x=>x.model===p.model),tags:new Set(p.tags||[])}; setSelectedModel(mg); setSelectedColorIdx(mg.colors.findIndex(c=>c.id===p.id)||0); setModal("viewModel"); }}>
                 <div style={{position:"absolute",top:6,left:6,width:22,height:22,borderRadius:11,background:C.dk,color:C.bg,fontSize:11,fontWeight:700,fontFamily:BD,display:"flex",alignItems:"center",justifyContent:"center",zIndex:1}}>{i+1}</div>
                 <div style={{height:120,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                  {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} /> : <span style={{fontSize:20,color:C.ln,fontFamily:DP}}>MINUË</span>}
+                  {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} /> : <span style={{fontSize:20,color:C.ln,fontFamily:DP,fontWeight:500}}>MINUË</span>}
                 </div>
                 <div style={{padding:"8px 10px",background:"#faf6f1"}}>
                   <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
@@ -6455,7 +6505,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {top.map(({p,qty},i) => (
                 <div key={p.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 14px",display:"flex",alignItems:"center",gap:10,cursor:"pointer"}} onClick={() => { const mg = {model:p.model,col:p.col,colors:products.filter(x=>x.model===p.model),tags:new Set(p.tags||[])}; setSelectedModel(mg); setSelectedColorIdx(0); setModal("viewModel"); }}>
                   <div style={{width:44,height:44,borderRadius:6,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
                   </div>
                   <div>
                     <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
@@ -6477,7 +6527,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {recProds.map(p => <div key={p.id} style={{background:"linear-gradient(135deg,"+C.dk+"05,"+C.gn+"08)",border:"1px solid "+C.gn+"30",borderRadius:8,overflow:"hidden",position:"relative",cursor:"pointer"}} onClick={() => { const mg = {model:p.model,col:p.col,colors:products.filter(x=>x.model===p.model),tags:new Set(p.tags||[])}; setSelectedModel(mg); setSelectedColorIdx(mg.colors.findIndex(c=>c.id===p.id)||0); setModal("viewModel"); }}>
                 <div style={{position:"absolute",top:6,left:6,fontSize:10,fontFamily:BD,fontWeight:700,color:"#fff",background:C.gn,padding:"2px 8px",borderRadius:3,letterSpacing:0.5,zIndex:1}}>{t("paraTi")}</div>
                 <div style={{height:110,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                  {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln}}>MINUË</span>}
+                  {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln,fontWeight:500}}>MINUË</span>}
                 </div>
                 <div style={{padding:"10px 12px",background:"#faf6f1"}}>
                   <div style={{fontSize:13,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</div>
@@ -6515,7 +6565,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
 
           {/* MARKET INSIGHTS - rotating motivational stats */}
           {(() => { const activeInsights = (insights||[]).filter(i => i.on); if (activeInsights.length === 0) return null; return <div style={{marginBottom:24}}>
-            <div style={{fontSize:14,fontFamily:DP,color:C.dk,fontWeight:500,marginBottom:12}}>💡 {t("insightsTitle")}</div>
+            <div style={{fontSize:14,fontFamily:DP,color:C.dk,fontWeight:600,marginBottom:12}}>💡 {t("insightsTitle")}</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:12}}>
               {activeInsights.map(ins => <div key={ins.id} style={{background:"linear-gradient(135deg,"+CL.dk+"05,"+CL.gn+"08)",border:"1px solid "+CL.gn+"25",borderRadius:10,padding:"16px 18px",display:"flex",gap:12,alignItems:"flex-start"}}>
                 <div style={{fontSize:30,flexShrink:0,lineHeight:1}}>{ins.icon}</div>
@@ -6539,11 +6589,11 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const suggestedQty = Math.max(1, Math.round(qty/Math.max(1,myOrders.length)));
                 return <div key={p.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden",position:"relative"}}>
                   <div style={{height:110,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",cursor:"pointer"}} onClick={() => { const mg = {model:p.model,col:p.col,colors:products.filter(x=>x.model===p.model),tags:new Set(p.tags||[])}; setSelectedModel(mg); setSelectedColorIdx(mg.colors.findIndex(c=>c.id===p.id)||0); setModal("viewModel"); }}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln}}>MINUË</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln,fontWeight:500}}>MINUË</span>}
                     {inCart > 0 && <span style={{position:"absolute",top:6,right:6,fontSize:11,fontFamily:BD,color:C.bg,background:C.gn,padding:"2px 8px",borderRadius:10}}>x{inCart}</span>}
                   </div>
                   <div style={{padding:"10px 12px",background:"#faf6f1"}}>
-                    <div style={{fontSize:13,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.model}</div>
+                    <div style={{fontSize:13,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</div>
                     <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:2}}>{p.color}</div>
                     <div style={{fontSize:11,fontFamily:BD,color:C.gr2,marginBottom:8}}>Pediste {qty} uds</div>
                     <button onClick={() => setQtyPick({productId:p.id, model:p.model, color:p.color, qty:suggestedQty})} style={{width:"100%",padding:"7px 0",background:C.dk,color:C.bg,border:"none",fontSize:11,cursor:"pointer",fontFamily:BD,borderRadius:4,fontWeight:600}}>+ {t("reorder")||"Repetir"} 🛒</button>
@@ -6600,12 +6650,12 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; e.currentTarget.style.boxShadow="0 6px 20px rgba(24,51,47,0.14)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow="0 2px 8px rgba(24,51,47,0.08)"; }}>
                   <div style={{height:120,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",position:"relative",overflow:"hidden"}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} alt={p.model} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,color:C.ln,fontFamily:DP}}>M</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} alt={p.model} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:24,color:C.ln,fontFamily:DP,fontWeight:500}}>M</span>}
                     <span style={{position:"absolute",top:6,left:6,fontSize:7,fontFamily:BD,fontWeight:700,color:"#fff",background:"#8e44ad",padding:"2px 6px",borderRadius:3,textTransform:"uppercase",letterSpacing:0.5}}>{t("nuevo")}</span>
                     {inCart > 0 && <span style={{position:"absolute",bottom:6,right:6,fontSize:10,fontFamily:BD,color:C.bg,background:C.gn,padding:"2px 6px",borderRadius:3,fontWeight:700}}>x{inCart}</span>}
                   </div>
                   <div style={{padding:"8px 10px",background:darkMode?C.bg2:"#faf6f1"}}>
-                    <div style={{fontSize:13,fontWeight:500,fontFamily:DP,color:C.dk,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.model}</div>
+                    <div style={{fontSize:13,fontWeight:600,fontFamily:DP,color:C.dk,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.model}</div>
                     <div style={{fontSize:11,color:C.gr,fontFamily:BD,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{p.color}</div>
                     <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk,marginTop:4}}>{fmt(itemPrice)} &euro;</div>
                   </div>
@@ -6672,8 +6722,8 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {customPrice === 0 && essentialCount > 0 && nextTier && <div style={{background:C.bg,border:"1px solid "+C.ln,borderRadius:6,padding:"8px 14px",marginBottom:14,fontSize:12,fontFamily:BD,color:C.gr,lineHeight:1.5}}>{t("astucePrix")}</div>}
               {cartEntries.map(([id, q]) => { const p = products.find(x => String(x.id) === String(id)); if (!p) return null; const itemPrice = p.col === "Acetato" ? p.fixedPrice : essentialUnitPrice; return (
                 <div key={id} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 0",borderBottom:"1px solid "+C.bg2}}>
-                  <div style={{width:44,height:44,borderRadius:8,background:C.wh,border:"1px solid "+C.ln,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP}}>M</span>}</div>
-                  <div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.model}</div><div style={{fontSize:12,color:C.gr,fontFamily:BD}}>{p.color} {p.col === "Acetato" ? <span style={{fontSize:11,color:"#7a5c3a",background:"#e8d5c0",padding:"1px 5px",borderRadius:3,marginLeft:4}}>Acetato</span> : ""} · {fmt(itemPrice)} €</div></div>
+                  <div style={{width:44,height:44,borderRadius:8,background:C.wh,border:"1px solid "+C.ln,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP,fontWeight:600}}>M</span>}</div>
+                  <div style={{flex:1,minWidth:0}}><div style={{fontSize:14,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</div><div style={{fontSize:12,color:C.gr,fontFamily:BD}}>{p.color} {p.col === "Acetato" ? <span style={{fontSize:11,color:"#7a5c3a",background:"#e8d5c0",padding:"1px 5px",borderRadius:3,marginLeft:4}}>Acetato</span> : ""} · {fmt(itemPrice)} €</div></div>
                   <div style={{display:"flex",alignItems:"center",gap:8,flexShrink:0}}>
                     <div style={{display:"flex",alignItems:"center",border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden"}}>
                       <button onClick={() => updateQty(id, q-1)} style={{width:28,height:30,background:C.bg,border:"none",cursor:"pointer",color:C.dk,fontFamily:BD,fontSize:14}}>−</button>
@@ -6695,7 +6745,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   </div>
                   <div style={{textAlign:"right"}}>
                     <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("totalHT")}</div>
-                    <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:C.dk,lineHeight:1}}>{fmt(finalTotal)} €</div>
+                    <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:C.dk,lineHeight:1}}>{fmt(finalTotal)} €</div>
                     {earlyPay && earlyPaySaving > 0 && <div style={{fontSize:11,fontFamily:BD,color:C.gn,marginTop:2,fontWeight:600}}>✓ -{fmt(earlyPaySaving)} € {t("prontoPago").toLowerCase()}</div>}
                   </div>
                 </div>
@@ -6790,7 +6840,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",padding:"12px 0",flexWrap:"wrap",gap:10}}>
                   <div>
                     <div style={{fontSize:11,color:C.gr,fontFamily:BD}}>{t("totalHT")}</div>
-                    <div style={{fontSize:30,fontWeight:300,fontFamily:DP,color:C.dk}}>{fmt(finalTotal)} €</div>
+                    <div style={{fontSize:30,fontWeight:500,fontFamily:DP,color:C.dk}}>{fmt(finalTotal)} €</div>
                   </div>
                   <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                     <button onClick={() => { const draft = {id:Date.now(),date:new Date().toLocaleDateString("es-ES"),time:new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}),cart:{...cart},notes:cartNotes,fundaPref:[...(fundaPref||[])],preferredDate,shippingAddr,newShipAddr:{...newShipAddr},total:finalTotal,items:cartCount}; setSavedCarts(p => [draft, ...(p||[])]); try { localStorage.setItem("minue_drafts_"+user.email, JSON.stringify([draft, ...(savedCarts||[])])); } catch(e){} toast(t("borradorGuardado")); }} style={{padding:"10px 16px",background:"transparent",color:C.dk,border:"1px solid "+C.dk,fontSize:12,fontFamily:BD,fontWeight:500,borderRadius:4,cursor:"pointer"}}>{t("guardarBorrador")}</button>
@@ -6800,7 +6850,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
             </div>
         }
-        {submitted && <div style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.5)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200}}><div style={{background:C.wh,padding:"40px 50px",textAlign:"center",borderRadius:8}}><div style={{fontSize:32,color:C.gn}}>OK</div><div style={{fontSize:18,fontFamily:DP,color:C.dk,marginTop:8}}>{t("cmdEnvoyee")}</div></div></div>}
+        {submitted && <div style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.5)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200}}><div style={{background:C.wh,padding:"40px 50px",textAlign:"center",borderRadius:8}}><div style={{fontSize:32,color:C.gn}}>OK</div><div style={{fontSize:18,fontFamily:DP,color:C.dk,marginTop:8,fontWeight:500}}>{t("cmdEnvoyee")}</div></div></div>}
       </Sec>}
 
       {view === "c-ord" && <Sec title={t("mesCmd")}>
@@ -6808,9 +6858,9 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         <div style={{display:"flex",flexDirection:"column",gap:14}}>
           {/* KPI summary */}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(100px,1fr))",gap:8,marginBottom:8}}>
-            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:300,fontFamily:DP,color:C.dk}}>{myOrders.length}</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("commandes")}</div></div>
-            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:300,fontFamily:DP,color:C.dk}}>{myOrders.reduce((s,o)=>s+o.items,0)}</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("unites")}</div></div>
-            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:300,fontFamily:DP,color:C.gn}}>{fmt(myOrders.reduce((s,o)=>s+o.total,0))} €</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>Total</div></div>
+            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:500,fontFamily:DP,color:C.dk}}>{myOrders.length}</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("commandes")}</div></div>
+            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:500,fontFamily:DP,color:C.dk}}>{myOrders.reduce((s,o)=>s+o.items,0)}</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("unites")}</div></div>
+            <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 10px",textAlign:"center"}}><div style={{fontSize:22,fontWeight:500,fontFamily:DP,color:C.gn}}>{fmt(myOrders.reduce((s,o)=>s+o.total,0))} €</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>Total</div></div>
           </div>
           {/* Order cards */}
           {myOrders.map((o,i) => {
@@ -6865,7 +6915,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           <div style={{fontSize:30}}>⭐</div>
           <div style={{flex:1,minWidth:200}}>
             <div style={{fontSize:12,fontFamily:BD,color:CL.gn,letterSpacing:1.5,fontWeight:700,marginBottom:4}}>{t("precioEspecial").toUpperCase()}</div>
-            <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:C.dk,marginBottom:4}}>{fmt(customPrice)} €<span style={{fontSize:13,color:C.gr,fontWeight:400,marginLeft:6}}>{t("parUnite")}</span></div>
+            <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:C.dk,marginBottom:4}}>{fmt(customPrice)} €<span style={{fontSize:13,color:C.gr,fontWeight:400,marginLeft:6}}>{t("parUnite")}</span></div>
             <div style={{fontSize:12,fontFamily:BD,color:C.gr,lineHeight:1.5}}>{t("precioEspecialDesc")}</div>
           </div>
         </div>}
@@ -6880,15 +6930,15 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:10}}>
             {priceEssential > 0 && <div style={{background:C.wh,borderRadius:8,padding:"12px 14px",border:"1px solid "+CL.gn+"20"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:4,fontWeight:600}}>Essential</div>
-              <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:CL.gn}}>{fmt(priceEssential)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
+              <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:CL.gn}}>{fmt(priceEssential)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
             </div>}
             {priceIcons > 0 && <div style={{background:C.wh,borderRadius:8,padding:"12px 14px",border:"1px solid "+CL.gn+"20"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:4,fontWeight:600}}>Icons</div>
-              <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:CL.gn}}>{fmt(priceIcons)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
+              <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:CL.gn}}>{fmt(priceIcons)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
             </div>}
             {priceAcetato > 0 && <div style={{background:C.wh,borderRadius:8,padding:"12px 14px",border:"1px solid "+CL.gn+"20"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:4,fontWeight:600}}>Acetato</div>
-              <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:CL.gn}}>{fmt(priceAcetato)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
+              <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:CL.gn}}>{fmt(priceAcetato)} €<span style={{fontSize:12,color:C.gr,fontWeight:400,marginLeft:4}}>/ud</span></div>
             </div>}
           </div>
         </div>}
@@ -6907,7 +6957,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           {TIERS.map((tier, i) => { const isA = cartCount >= tier.min && cartCount <= tier.max && customPrice === 0; return (
             <div key={i} style={{background:C.wh,border:"2px solid "+(isA?C.gn:C.ln),borderRadius:6,padding:18,position:"relative"}}>
               {isA && <div style={{position:"absolute",top:-10,right:12,background:C.gn,color:C.bg,fontSize:11,fontFamily:BD,padding:"2px 8px",borderRadius:3,fontWeight:600}}>{t("votreTarif")}</div>}
-              <div style={{fontSize:22,fontWeight:300,fontFamily:DP,color:C.dk,marginBottom:4}}>{tier.label} uds</div>
+              <div style={{fontSize:22,fontWeight:500,fontFamily:DP,color:C.dk,marginBottom:4}}>{tier.label} uds</div>
               <div style={{fontSize:26,fontWeight:500,fontFamily:DP,color:isA?C.gn:C.dk}}>{fmt(tier.price)} €</div>
               <div style={{fontSize:11,color:C.gr,fontFamily:BD}}>{t("parUnite")}</div>
               <div style={{borderTop:"1px solid "+C.ln,marginTop:10,paddingTop:10}}>
@@ -6918,7 +6968,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             </div>
           ); })}
           <div style={{background:C.bg2,border:"1px solid "+C.ln,borderRadius:6,padding:18,display:"flex",flexDirection:"column",justifyContent:"center",textAlign:"center"}}>
-            <div style={{fontSize:20,fontFamily:DP,color:C.dk}}>+60 uds</div>
+            <div style={{fontSize:20,fontFamily:DP,color:C.dk,fontWeight:500}}>+60 uds</div>
             <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:6}}>{t("contactAgent")}</div>
           </div>
         </div>
@@ -6936,7 +6986,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             {products.filter(p => p.active !== false && p.imageUrl && ((ed._resCol||"all")==="all" || p.col === ed._resCol)).map(p => (
               <div key={p.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:10,overflow:"hidden"}}>
                 <div style={{height:110,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",background:C.wh}}>
-                  <img loading="lazy" src={p.imageUrl} alt={p.model} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} loading="lazy" />
+                  <img loading="lazy" src={thumb(p.imageUrl)} alt={p.model} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.15)"}} loading="lazy" />
                 </div>
                 <div style={{padding:"8px 10px"}}>
                   <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.model} <span style={{color:C.gr,fontWeight:400}}>{p.color}</span></div>
@@ -6962,7 +7012,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div key={j} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:12,padding:"18px 20px",display:"flex",alignItems:"center",gap:16}}>
               <div style={{width:44,height:44,borderRadius:10,background:C.bg,border:"1px solid "+C.ln,display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,fontFamily:BD,fontWeight:700,color:C.dk,flexShrink:0}}>{r.icon}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontSize:13,fontWeight:500,fontFamily:DP,color:C.dk}}>{r.title}</div>
+                <div style={{fontSize:13,fontWeight:600,fontFamily:DP,color:C.dk}}>{r.title}</div>
                 <div style={{fontSize:11,color:C.gr2,fontFamily:BD,marginTop:2}}>{r.desc}</div>
               </div>
               <a href={r.url} target="_blank" rel="noopener noreferrer" style={{padding:"6px 14px",background:r.type==="download"?C.dk:"transparent",color:r.type==="download"?C.bg:C.dk,border:"1px solid "+(r.type==="download"?C.dk:C.ln),fontSize:11,fontFamily:BD,fontWeight:500,borderRadius:6,textDecoration:"none",whiteSpace:"nowrap",cursor:"pointer"}}>{r.type==="download"?t("telecharger"):t("acceder")}</a>
@@ -7019,7 +7069,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   if (dbReady) {
                     try {
                       const {data:cv} = await supabase.from("conversations").insert({client_email:user.email,client_name:user.name,client_company:user.co,subject,topic,order_ref:orderRef||null,status:"open"}).select().single();
-                      if (cv) { setConversations(p => p.map(x => x.id === newConvObj.id ? {...x, id:cv.id} : x)); const {error:mErr} = await supabase.from("messages").insert({conversation_id:cv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:body}); if (mErr) toast("⚠ "+mErr.message, "error"); } else toast("⚠ "+t("errorGuardar"), "error");
+                      if (cv) { setConversations(p => p.map(x => x.id === newConvObj.id ? {...x, id:cv.id} : x)); const {error:mErr} = await supabase.from("messages").insert({conversation_id:cv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:body}); if (mErr) toast("⚠ "+mErr.message, "error"); else notifyEvent({type:"message", conversation:cv.id}); } else toast("⚠ "+t("errorGuardar"), "error");
                     } catch(e) { console.log("msg save:", e); toast("⚠ "+t("errorGuardar"), "error"); }
                   }
                   setActiveConv(null);
@@ -7028,7 +7078,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{marginBottom:14,padding:"14px 16px",background:C.wh,border:"1px solid "+C.ln,borderRadius:8}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10,flexWrap:"wrap"}}>
                     <div>
-                      <div style={{fontSize:16,fontFamily:DP,fontWeight:500,color:C.dk}}>{conv.subject}</div>
+                      <div style={{fontSize:16,fontFamily:DP,fontWeight:600,color:C.dk}}>{conv.subject}</div>
                       <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:4}}>
                         <span style={{padding:"2px 8px",background:C.bg,borderRadius:10,marginRight:6}}>{conv.topic === "pedido" ? "📦 "+t("temaPedido") : conv.topic === "producto" ? "🕶 "+t("temaProducto") : conv.topic === "facturacion" ? "💼 "+t("temaFacturacion") : conv.topic === "devolucion" ? "↩️ "+t("temaDevolucion") : conv.topic === "comercial" ? "🤝 "+t("temaComercial") : "💬 "+t("temaOtro")}</span>
                         {conv.orderRef && <span style={{color:C.bl,fontWeight:600}}>{conv.orderRef}</span>}
@@ -7052,7 +7102,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                     if (!msgReplyText.trim()) return;
                     const newMsg = {id:Date.now(), from:user.email, fromName:user.name, fromRole:role, text:msgReplyText, date:new Date().toISOString(), read:false};
                     setConversations(p => p.map(c => c.id === conv.id ? {...c, messages:[...c.messages, newMsg], updatedAt:new Date().toISOString()} : c));
-                    if (dbReady) { try { await supabase.from("messages").insert({conversation_id:conv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:msgReplyText}); await supabase.from("conversations").update({updated_at:new Date().toISOString()}).eq("id",conv.id); } catch(e){} }
+                    if (dbReady) { try { await supabase.from("messages").insert({conversation_id:conv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:msgReplyText}); await supabase.from("conversations").update({updated_at:new Date().toISOString()}).eq("id",conv.id); notifyEvent({type:"message", conversation:conv.id}); } catch(e){} }
                     setMsgReplyText("");
                   }} style={{padding:"8px 18px",background:C.dk,color:C.bg,border:"none",borderRadius:4,fontSize:12,fontFamily:BD,fontWeight:600,cursor:"pointer"}}>{t("enviar")} →</button>
                 </div> : <div style={{fontSize:12,fontFamily:BD,color:C.gr,textAlign:"center",padding:14,background:C.bg,borderRadius:6}}>{t("conversacionCerrada")}</div>}
@@ -7105,7 +7155,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               <div style={{marginBottom:14,padding:"14px 16px",background:C.wh,border:"1px solid "+C.ln,borderRadius:8}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10,flexWrap:"wrap"}}>
                   <div>
-                    <div style={{fontSize:16,fontFamily:DP,fontWeight:500,color:C.dk}}>{conv.subject}</div>
+                    <div style={{fontSize:16,fontFamily:DP,fontWeight:600,color:C.dk}}>{conv.subject}</div>
                     <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:4}}>
                       <span style={{fontWeight:700,color:C.dk}}>{conv.clientCompany || conv.clientName}</span> ({conv.clientEmail})
                     </div>
@@ -7135,7 +7185,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   if (!msgReplyText.trim()) return;
                   const newMsg = {id:Date.now(), from:user.email, fromName:user.name, fromRole:role, text:msgReplyText, date:new Date().toISOString(), read:false};
                   setConversations(p => p.map(c => c.id === conv.id ? {...c, messages:[...c.messages, newMsg], updatedAt:new Date().toISOString()} : c));
-                  if (dbReady) { try { await supabase.from("messages").insert({conversation_id:conv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:msgReplyText}); await supabase.from("conversations").update({updated_at:new Date().toISOString()}).eq("id",conv.id); } catch(e){} }
+                  if (dbReady) { try { await supabase.from("messages").insert({conversation_id:conv.id, sender_email:user.email, sender_name:user.name, sender_role:role, content:msgReplyText}); await supabase.from("conversations").update({updated_at:new Date().toISOString()}).eq("id",conv.id); notifyEvent({type:"message", conversation:conv.id}); } catch(e){} }
                   setMsgReplyText("");
                 }} style={{padding:"8px 18px",background:C.dk,color:C.bg,border:"none",borderRadius:4,fontSize:12,fontFamily:BD,fontWeight:600,cursor:"pointer"}}>{t("responder")} →</button>
               </div> : <div style={{fontSize:12,fontFamily:BD,color:C.gr,textAlign:"center",padding:14,background:C.bg,borderRadius:6}}>{t("conversacionCerrada")}</div>}
@@ -7210,11 +7260,11 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#6b4c3b" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                   </button>
                   <div style={{height:140,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",cursor:"pointer"}} onClick={() => { const mg = {model:p.model,col:p.col,colors:products.filter(x=>x.model===p.model),tags:new Set(p.tags||[])}; setSelectedModel(mg); setSelectedColorIdx(mg.colors.findIndex(c=>c.id===p.id)||0); setModal("viewModel"); }}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:10}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln}}>MINUË</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:10}} /> : <span style={{fontSize:24,fontFamily:DP,color:C.ln,fontWeight:500}}>MINUË</span>}
                   </div>
                   <div style={{padding:"10px 14px",background:"#faf6f1"}}>
                     <div style={{fontSize:11,fontFamily:BD,color:isAcetato?"#7a5c3a":C.gr,background:isAcetato?"#e8d5c0":C.bg,padding:"2px 7px",borderRadius:10,display:"inline-block",marginBottom:4}}>{p.col}</div>
-                    <div style={{fontSize:13,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.model}</div>
+                    <div style={{fontSize:13,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</div>
                     <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginBottom:8}}>{p.color}</div>
                     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                       <span style={{fontSize:13,fontWeight:600,fontFamily:BD,color:C.dk}}>{fmt(displayPrice)} €</span>
@@ -7406,27 +7456,27 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))",gap:10,marginBottom:24}}>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>CA TOTAL</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.gn}}>{fmt(totalRevenue)} €</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.gn}}>{fmt(totalRevenue)} €</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>PEDIDOS</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk}}>{totalOrders}</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk}}>{totalOrders}</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>UDS VENDIDAS</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk}}>{totalUnits}</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk}}>{totalUnits}</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>CESTA MEDIA</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk}}>{fmt(avgOrder)} €</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk}}>{fmt(avgOrder)} €</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>{t("udsPorPedido")}</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk}}>{avgUnits.toFixed(1)}</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk}}>{avgUnits.toFixed(1)}</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr,letterSpacing:0.5,fontWeight:600,marginBottom:4}}>CLIENTES</div>
-                <div style={{fontSize:22,fontFamily:DP,fontWeight:300,color:C.dk}}>{totalClients}</div>
+                <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:C.dk}}>{totalClients}</div>
               </div>
             </div>
 
@@ -7440,7 +7490,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   {topSold.length === 0 ? <div style={{padding:20,textAlign:"center",fontSize:12,color:C.gr,fontFamily:BD}}>—</div> :
                   topSold.map(({p,qty}, i) => <div key={p.id} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 16px",borderBottom:i<topSold.length-1?"1px solid "+C.bg2:"none"}}>
                     <div style={{width:22,height:22,borderRadius:11,background:i<3?C.gn:C.bg,color:i<3?"#fff":C.gr,fontSize:12,fontFamily:BD,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{i+1}</div>
-                    <div style={{width:34,height:34,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>{p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}</div>
+                    <div style={{width:34,height:34,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>{p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}</div>
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
                       <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{p.color}</div>
@@ -7461,7 +7511,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   {topFavs.length === 0 ? <div style={{padding:20,textAlign:"center",fontSize:12,color:C.gr,fontFamily:BD}}>—</div> :
                   topFavs.map(({p,cnt}, i) => <div key={p.id} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 16px",borderBottom:i<topFavs.length-1?"1px solid "+C.bg2:"none"}}>
                     <div style={{width:22,height:22,borderRadius:11,background:i<3?"#6b4c3b":C.bg,color:i<3?"#fff":C.gr,fontSize:12,fontFamily:BD,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{i+1}</div>
-                    <div style={{width:34,height:34,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>{p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}</div>
+                    <div style={{width:34,height:34,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>{p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}</div>
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
                       <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{p.color}</div>
@@ -7534,7 +7584,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:12}}>
           {products.filter(p => (p.tags||[]).includes("privee") && (role==="admin"||role==="team"||p.active!==false)).map(p => renderCard(p))}
           {products.filter(p => (p.tags||[]).includes("privee") && (role==="admin"||role==="team"||p.active!==false)).length === 0 && <div style={{gridColumn:"1/-1",textAlign:"center",padding:40}}>
-            <div style={{fontSize:20,fontFamily:DP,color:C.dk,marginBottom:8}}>{t("selectionPrivee")}</div>
+            <div style={{fontSize:20,fontFamily:DP,color:C.dk,marginBottom:8,fontWeight:500}}>{t("selectionPrivee")}</div>
             <div style={{fontSize:12,fontFamily:BD,color:C.gr}}>Bientôt disponible · Próximamente · Coming soon</div>
           </div>}
         </div>
@@ -7552,7 +7602,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           {news.filter(n => n.on).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0)).map((n,i) => (
             <div key={i} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:6,padding:"20px 22px"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-                <span style={{fontSize:16,fontWeight:500,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
+                <span style={{fontSize:16,fontWeight:600,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
                 <div style={{display:"flex",gap:6,alignItems:"center"}}>
                   {n.pinned && <span style={{fontSize:11,fontFamily:BD,color:C.yl,fontWeight:600}}>PINNED</span>}
                   <span style={{fontSize:11,fontFamily:BD,color:C.gr2}}>{n.date}</span>
@@ -7592,7 +7642,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div style={{fontSize:10.5,fontFamily:BD,color:C.gr,marginBottom:12,lineHeight:1.5}}>{t("pedabasAntesSub")}</div>
             <div style={{display:"flex",gap:10,overflowX:"auto",paddingBottom:4}}>
               {lapsed.slice(0,8).map(d => <div key={d.prod.id} style={{minWidth:150,maxWidth:160,flexShrink:0,background:C.wh,border:"1px solid "+C.ln,borderRadius:10,padding:10}}>
-                <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{d.prod.imageUrl ? <img loading="lazy" src={d.prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11}}>MINUË</span>}</div>
+                <div style={{height:70,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",marginBottom:6}}>{d.prod.imageUrl ? <img loading="lazy" src={thumb(d.prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.18)"}} /> : <span style={{fontFamily:DP,color:C.ln,fontSize:11,fontWeight:600}}>MINUË</span>}</div>
                 <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{d.model}</div>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{d.color}</div>
                 <div style={{fontSize:11,fontFamily:BD,color:"#a93226",marginTop:3,marginBottom:7}}>{t("pedisteAntes").replace("%d", d.qty)}</div>
@@ -7643,7 +7693,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {list.map((d,i) => { const prod = products.find(p => p.model===d.model && p.color===d.color); const inStock = prod && prod.active!==false && prod.stock>0; return (
                 <div key={i} style={{display:"flex",alignItems:"center",gap:10}}>
                   <span style={{fontSize:11,fontFamily:BD,color:C.gr2,minWidth:22,textAlign:"right"}}>{i+1}</span>
-                  <div style={{width:34,height:34,borderRadius:7,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={prod.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP}}>M</span>}</div>
+                  <div style={{width:34,height:34,borderRadius:7,background:C.bg,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>{prod && prod.imageUrl ? <img loading="lazy" src={thumb(prod.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",transform:"scale(1.2)"}} /> : <span style={{fontSize:7,color:C.ln,fontFamily:DP,fontWeight:600}}>M</span>}</div>
                   <div style={{flex:1,minWidth:0}}>
                     <div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk}}>{d.model} <span style={{color:C.gr,fontWeight:400}}>{d.color}</span></div>
                     <div style={{height:6,background:C.bg2,borderRadius:3,marginTop:4,overflow:"hidden"}}><div style={{height:6,width:Math.max(4,(d.qty/maxQty)*100)+"%",background:i<3?"linear-gradient(90deg,#d4a030,#c4956a)":CL.dk,borderRadius:3}} /></div>
@@ -8043,7 +8093,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                   {out.slice(0,8).map(p => { const al = productAlerts.find(a => a.product_id === p.id && a.client_email === user.email); return (
                     <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px 6px 6px",background:C.wh,border:"1px solid "+C.ln,borderRadius:10}}>
-                      {p.imageUrl ? <img loading="lazy" src={p.imageUrl} alt="" style={{width:34,height:34,objectFit:"contain",borderRadius:6,background:C.bg}} /> : <span style={{width:34,height:34,borderRadius:6,background:C.bg}} />}
+                      {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} alt="" style={{width:34,height:34,objectFit:"contain",borderRadius:6,background:C.bg}} /> : <span style={{width:34,height:34,borderRadius:6,background:C.bg}} />}
                       <div style={{fontSize:12,fontFamily:BD,color:C.dk,fontWeight:600,lineHeight:1.2}}>{p.model}<div style={{fontWeight:400,color:C.gr,fontSize:11}}>{p.color}</div></div>
                       {al ? <span style={{fontSize:11,fontFamily:BD,fontWeight:700,color:ACC.green}}>✓ {t("avisoActivo")}</span>
                           : <button className="mn-press" onClick={() => { dbAddAlert(p.id); toast(t("alertaCreada")); }} style={mini(ACC.sage,"#fff")}>{t("avisarme")}</button>}
@@ -8334,7 +8384,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {customPrice === 0 && essentialCount > 0 && nextTier && <div style={{background:C.bg,border:"1px solid "+C.ln,borderRadius:6,padding:"8px 14px",marginBottom:14,fontSize:12,fontFamily:BD,color:C.gr,lineHeight:1.5}}>{t("astucePrix")}</div>}
               {cartEntries.map(([id, q]) => { const p = products.find(x => String(x.id) === String(id)); if (!p) return null; const itemPrice = p.col === "Acetato" ? p.fixedPrice : essentialUnitPrice; return (
                 <div key={id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 0",borderBottom:"1px solid "+C.bg2}}>
-                  <div><div style={{fontSize:14,fontWeight:500,fontFamily:DP,color:C.dk}}>{p.model}</div><div style={{fontSize:12,color:C.gr,fontFamily:BD}}>{p.color} {p.col === "Acetato" ? <span style={{fontSize:11,color:"#7a5c3a",background:"#e8d5c0",padding:"1px 5px",borderRadius:2,marginLeft:4}}>Acetato</span> : ""}</div></div>
+                  <div><div style={{fontSize:14,fontWeight:600,fontFamily:DP,color:C.dk}}>{p.model}</div><div style={{fontSize:12,color:C.gr,fontFamily:BD}}>{p.color} {p.col === "Acetato" ? <span style={{fontSize:11,color:"#7a5c3a",background:"#e8d5c0",padding:"1px 5px",borderRadius:2,marginLeft:4}}>Acetato</span> : ""}</div></div>
                   <div style={{display:"flex",alignItems:"center",gap:8}}>
                     <span style={{fontSize:12,fontFamily:BD,color:C.gr}}>{fmt(itemPrice)} €</span>
                     <button onClick={() => updateQty(id, q-1)} style={{width:26,height:26,background:C.bg,border:"1px solid "+C.ln,cursor:"pointer",borderRadius:3,color:C.dk}}>-</button>
@@ -8354,7 +8404,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   </div>
                   <div style={{textAlign:"right"}}>
                     <div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{t("totalHT")}</div>
-                    <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:C.dk,lineHeight:1}}>{fmt(finalTotal)} €</div>
+                    <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:C.dk,lineHeight:1}}>{fmt(finalTotal)} €</div>
                     {!isDistTeam && <div style={{fontSize:12,color:C.gn,fontFamily:BD,fontWeight:600,marginTop:4}}>{t("commEst")}: {fmt(finalTotal*(user.commRate||15)/100)} €</div>}
                   </div>
                 </div>
@@ -8413,7 +8463,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",padding:"12px 0"}}>
                   <div>
                     <div style={{fontSize:11,color:C.gr,fontFamily:BD}}>{t("totalHT")}</div>
-                    <div style={{fontSize:30,fontWeight:300,fontFamily:DP,color:C.dk}}>{fmt(finalTotal)} €</div>
+                    <div style={{fontSize:30,fontWeight:500,fontFamily:DP,color:C.dk}}>{fmt(finalTotal)} €</div>
                     {!isDistTeam && <div style={{fontSize:12,color:C.gn,fontFamily:BD,fontWeight:600,marginTop:4}}>{t("commEst")}: {fmt(finalTotal*(user.commRate||15)/100)} €</div>}
                   </div>
                   <Btn onClick={doOrder} disabled={!cartCl}>{t("passerCmd")}</Btn>
@@ -8421,7 +8471,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
             </div>
         }
-        {submitted && <div style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.5)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200}}><div style={{background:C.wh,padding:"40px 50px",textAlign:"center",borderRadius:8}}><div style={{fontSize:32,color:C.gn}}>OK</div><div style={{fontSize:18,fontFamily:DP,color:C.dk,marginTop:8}}>{t("cmdEnvoyee")}</div></div></div>}
+        {submitted && <div style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.5)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200}}><div style={{background:C.wh,padding:"40px 50px",textAlign:"center",borderRadius:8}}><div style={{fontSize:32,color:C.gn}}>OK</div><div style={{fontSize:18,fontFamily:DP,color:C.dk,marginTop:8,fontWeight:500}}>{t("cmdEnvoyee")}</div></div></div>}
       </Sec>}
 
       {view === "d-ord" && <Sec title={t("mesCmd")}>
@@ -8434,11 +8484,11 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           return <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(140px,1fr))",gap:10,marginBottom:16}}>
             <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 14px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600}}>{t("commandes").toUpperCase()}</div>
-              <div style={{fontSize:22,fontFamily:DP,color:C.dk,marginTop:4,lineHeight:1}}>{distOrders.length}</div>
+              <div style={{fontSize:22,fontFamily:DP,color:C.dk,marginTop:4,lineHeight:1,fontWeight:500}}>{distOrders.length}</div>
             </div>
             <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"12px 14px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600}}>{t("ventesTotal").toUpperCase()}</div>
-              <div style={{fontSize:20,fontFamily:DP,color:C.dk,marginTop:4,lineHeight:1}}>{fmt(totalSales)} €</div>
+              <div style={{fontSize:20,fontFamily:DP,color:C.dk,marginTop:4,lineHeight:1,fontWeight:500}}>{fmt(totalSales)} €</div>
             </div>
             {!isDistTeam && <div style={{background:CL.gn+"0a",border:"1px solid "+CL.gn+"30",borderRadius:8,padding:"12px 14px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:CL.gn,letterSpacing:1,fontWeight:600}}>{t("commission").toUpperCase()} ({user.commRate||0}%)</div>
@@ -8446,7 +8496,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             </div>}
             {pendingOrders.length > 0 && <div style={{background:"#fff8e6",border:"1px solid #f0a02040",borderRadius:8,padding:"12px 14px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:"#c47a00",letterSpacing:1,fontWeight:600}}>{t("enAttente").toUpperCase()}</div>
-              <div style={{fontSize:20,fontFamily:DP,color:"#c47a00",marginTop:4,lineHeight:1}}>{fmt(pendingAmount)} €</div>
+              <div style={{fontSize:20,fontFamily:DP,color:"#c47a00",marginTop:4,lineHeight:1,fontWeight:500}}>{fmt(pendingAmount)} €</div>
             </div>}
           </div>;
         })()}
@@ -8561,7 +8611,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           {news.filter(n => n.on).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0)).map((n,i) => (
             <div key={i} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:6,padding:"20px 22px"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-                <span style={{fontSize:16,fontWeight:500,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
+                <span style={{fontSize:16,fontWeight:600,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
                 <div style={{display:"flex",gap:6,alignItems:"center"}}>
                   {n.pinned && <span style={{fontSize:11,fontFamily:BD,color:C.yl,fontWeight:600}}>PINNED</span>}
                   <span style={{fontSize:11,fontFamily:BD,color:C.gr2}}>{n.date}</span>
@@ -8986,7 +9036,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             ].map(([f,l,v,col,icon]) =>
               <button key={f} onClick={() => setClientFilter(f)} style={{background:clientFilter===f?col+"15":C.wh,border:"1.5px solid "+(clientFilter===f?col:C.ln),borderRadius:8,padding:"12px 10px",textAlign:"center",cursor:"pointer",transition:"all 0.15s"}}>
                 <div style={{fontSize:18,marginBottom:2}}>{icon}</div>
-                <div style={{fontSize:22,fontWeight:400,fontFamily:DP,color:col,lineHeight:1.1}}>{v}</div>
+                <div style={{fontSize:22,fontWeight:500,fontFamily:DP,color:col,lineHeight:1.1}}>{v}</div>
                 <div style={{fontSize:11,color:col+"90",fontFamily:BD,letterSpacing:1,fontWeight:600,marginTop:2}}>{l.toUpperCase()}</div>
               </button>
             )}
@@ -9263,7 +9313,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(100px,1fr))",gap:8,marginBottom:16}}>
             {[[totalStock,"STOCK TOTAL",C.dk,"all"],[outOfStock.length,"AGOTADOS",C.rd,"out"],[lowStock.length,"< 5 UDS",C.yl,"low"],[alertStock.length,"< 10 UDS","#e67e22","alert"],[needRestock.length,"REPONER",C.bl,"restock"]].map(([val,label,color,fk]) =>
               <div key={fk} onClick={() => { setStockFilter(fk); if(fk!=="all") setStockShowAll(true); }} style={{background:stockFilter===fk?color+"12":C.wh,border:"1px solid "+(stockFilter===fk?color+"40":C.ln),borderRadius:8,padding:"10px 8px",textAlign:"center",cursor:"pointer"}}>
-                <div style={{fontSize:22,fontWeight:300,fontFamily:DP,color}}>{val}</div>
+                <div style={{fontSize:22,fontWeight:500,fontFamily:DP,color}}>{val}</div>
                 <div style={{fontSize:10,color:color+"90",fontFamily:BD,letterSpacing:0.5,fontWeight:600}}>{label}</div>
               </div>
             )}
@@ -9275,7 +9325,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div style={{display:"flex",gap:8,overflowX:"auto",paddingBottom:4}}>
               {topSold.map(p => <div key={p.sku} style={{minWidth:120,background:C.wh,border:"1px solid "+(p.stock<5?C.rd+"40":C.ln),borderRadius:6,padding:"8px 10px",flexShrink:0}}>
                 <div style={{display:"flex",alignItems:"center",gap:5,marginBottom:4}}>
-                  {p.imageUrl && <img loading="lazy" src={p.imageUrl} style={{width:24,height:24,objectFit:"contain",borderRadius:2}} />}
+                  {p.imageUrl && <img loading="lazy" src={thumb(p.imageUrl)} style={{width:24,height:24,objectFit:"contain",borderRadius:2}} />}
                   <div><div style={{fontSize:11,fontWeight:600,fontFamily:BD}}>{p.model}</div><div style={{fontSize:10,color:C.gr,fontFamily:BD}}>{p.color}</div></div>
                 </div>
                 <div style={{display:"flex",justifyContent:"space-between",fontSize:11,fontFamily:BD}}>
@@ -9307,7 +9357,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const ratio = sold > 0 && p.stock > 0 ? p.stock/sold : p.stock===0?0:99;
                 return <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",borderBottom:"1px solid "+C.bg2,background:p.stock===0?C.rd+"06":C.yl+"04",cursor:"pointer"}} onClick={() => { setModal("editSt"); setEd({...p, stock:String(p.stock), _sold:sold}); }}>
                   <div style={{width:36,height:36,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
                   </div>
                   <div style={{flex:1,minWidth:0}}>
                     <span style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model} </span>
@@ -9329,7 +9379,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const sold=velocity[p.sku]||0;
                 return <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",borderBottom:"1px solid "+C.bg2,background:p.active===false?"#fafafa":p.stock===0?C.rd+"06":i%2?C.bg:C.wh,cursor:"pointer",opacity:p.active===false?0.6:1}} onClick={() => { setModal("editSt"); setEd({...p, stock:String(p.stock), _sold:sold}); }}>
                   <div style={{width:36,height:36,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0,position:"relative"}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",opacity:p.active===false?0.5:1}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",opacity:p.active===false?0.5:1}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
                   </div>
                   <div style={{flex:1}}><span style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model} </span><span style={{fontSize:12,fontFamily:BD,color:C.gr}}>{p.color}</span>{p.active===false && <span style={{fontSize:10,marginLeft:6,padding:"1px 5px",background:"#66666625",color:"#666",borderRadius:3,fontWeight:700,letterSpacing:0.3}}>OCULTO</span>}<div style={{fontSize:11,fontFamily:BD,color:C.gr2}}>{p.sku}</div></div>
                   <span style={{fontSize:11,fontFamily:BD,color:C.gr2,background:C.bg,padding:"2px 6px",borderRadius:10}}>{p.col}</span>
@@ -9352,7 +9402,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                   <div onClick={() => setExpandedModels(p => ({...p,[mg.model]:!p[mg.model]}))} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 12px",borderBottom:"1px solid "+C.bg2,background:hasProblems?(minStock===0?C.rd+"06":C.yl+"04"):(mi%2?C.bg:C.wh),cursor:"pointer"}}>
                     <span style={{fontSize:11,color:C.gr,width:14,flexShrink:0}}>{isExpanded?"▼":"▶"}</span>
                     <div style={{width:32,height:32,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                      {mg.imageUrl ? <img loading="lazy" src={mg.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
+                      {mg.imageUrl ? <img loading="lazy" src={thumb(mg.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
                     </div>
                     <div style={{flex:1}}>
                       <span style={{fontSize:13,fontWeight:700,fontFamily:BD,color:C.dk}}>{mg.model}</span>
@@ -9367,7 +9417,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                     const sold=velocity[p.sku]||0;
                     return <div key={p.sku} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 12px 7px 48px",borderBottom:"1px solid "+C.bg2,background:p.stock===0?C.rd+"04":C.bg,cursor:"pointer"}} onClick={() => { setModal("editSt"); setEd({...p, stock:String(p.stock), _sold:sold}); }}>
                       <div style={{width:28,height:28,borderRadius:3,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                        {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
+                        {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : null}
                       </div>
                       <span style={{fontSize:12,fontFamily:BD,color:C.dk,flex:1}}>{p.color}</span>
                       <span style={{fontSize:11,fontFamily:BD,color:C.gr2}}>{p.sku}</span>
@@ -9388,7 +9438,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const sold=velocity[p.sku]||0;
                 return <div key={p.id} style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",borderBottom:"1px solid "+C.bg2,background:p.stock===0?C.rd+"06":i%2?C.bg:C.wh,cursor:"pointer"}} onClick={() => { setModal("editSt"); setEd({...p, stock:String(p.stock), _sold:sold}); }}>
                   <div style={{width:36,height:36,borderRadius:4,background:C.wh,border:"1px solid "+C.ln,overflow:"hidden",flexShrink:0}}>
-                    {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
+                    {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /> : <span style={{fontSize:7,color:C.ln}}>—</span>}
                   </div>
                   <div style={{flex:1}}><span style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model} </span><span style={{fontSize:12,fontFamily:BD,color:C.gr}}>{p.color}</span><div style={{fontSize:11,fontFamily:BD,color:C.gr2}}>{p.sku}</div></div>
                   <span style={{fontSize:11,fontFamily:BD,color:C.gr2,background:C.bg,padding:"2px 6px",borderRadius:10}}>{p.col}</span>
@@ -9406,7 +9456,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         {(() => {
           const tag = (o, tg) => (o.notes||"").includes("["+tg+"]");
           const clOf = o => clients.find(c => c.name === o.client) || {};
-          const ttcOf = o => { const tx = o.taxRate != null ? o.taxRate : defaultTax(clOf(o)); return ((o.total||0) + (o.shippingCost||0)) * (1 + tx/100); };
+          const ttcOf = o => { const c = clOf(o); const tx = o.taxRate != null ? o.taxRate : defaultTax(c); const re = hasRE(c) && tx > 0 ? RE_RATE : 0; return ((o.total||0) + (o.shippingCost||0)) * (1 + (tx+re)/100); };
           const issued = orders.filter(o => o.invoiceNumber).sort((x,y) => String(y.invoiceNumber).localeCompare(String(x.invoiceNumber)));
           const pending = orders.filter(o => !o.invoiceNumber && (o.total||0) > 0 && !tag(o,"estado:rechazado") && !tag(o,"oculto") && (o.pay === "paid" || o.status === "shipped" || o.status === "delivered" || o.status === "partial"));
           const row = (o, i, right) => <div key={o.id+"-"+i} className="mn-press" onClick={() => { setModal("viewInv"); setEd({...o}); }} style={{display:"flex",alignItems:"center",gap:10,padding:"12px 14px",borderBottom:"1px solid "+C.bg2,cursor:"pointer",flexWrap:"wrap"}}>
@@ -9442,7 +9492,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           {news.map((n,i) => (
             <div key={i} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:6,padding:"16px 20px",cursor:"pointer",opacity:n.on?1:0.5}} onClick={() => { setModal("editNews"); setEd({...n}); }}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
-                <span style={{fontSize:14,fontWeight:500,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
+                <span style={{fontSize:14,fontWeight:600,fontFamily:DP,color:C.dk}}>{(n.title&&n.title[lang])||n.title?.fr||""}</span>
                 <div style={{display:"flex",gap:6,alignItems:"center"}}>
                   {n.pinned && <Badge l={t("epingle")} c={C.yl} />}
                   <Badge l={n.on?t("active"):t("inactive")} c={n.on?C.gn:C.gr} />
@@ -9457,7 +9507,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         {/* INSIGHTS MOTIVADORES */}
         <div style={{marginTop:32}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
-            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:500}}>💡 {t("gestionInsights")}</div>
+            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:600}}>💡 {t("gestionInsights")}</div>
             <Btn small onClick={() => { setModal("newInsight"); setEd({icon:"📊",title:{fr:"",es:"",en:"",it:""},text:{fr:"",es:"",en:"",it:""},on:true}); }}>{t("nuevoInsight")}</Btn>
           </div>
           <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginBottom:12}}>Frases motivadoras con datos de mercado que aparecen en el dashboard de clientes y distribuidores</div>
@@ -9550,7 +9600,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             const daysLeft = dailyRate > 0 ? Math.floor(p.stock / dailyRate) : 999;
             if (daysLeft <= 21 && p.stock < 30) {
               const lostUnitsMonth = Math.round(dailyRate * 30);
-              const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 22.90;
+              const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 21.90;
               const impact = Math.round(lostUnitsMonth * sellPrice);
               decisions.push({
                 id:"stock-"+p.id, lever:"Stock", severity: daysLeft<=7?"high":daysLeft<=14?"med":"low",
@@ -9629,7 +9679,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           const v = velocity[key] || 0;
           if (v < 5) return; // only products that actually sell
           const cost = totalCost(p.id);
-          const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 22.90;
+          const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 21.90;
           if (sellPrice <= 0) return;
           const margin = (sellPrice - cost) / sellPrice * 100;
           if (margin < 35 && margin > 0) {
@@ -9699,15 +9749,15 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:10,marginBottom:18}}>
             <div style={{background:visible.length>0?C.dk:CL.gn+"15",border:"1px solid "+(visible.length>0?C.dk:CL.gn),borderRadius:8,padding:"14px 16px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:allVisible.length>0?C.bg+"90":CL.gn,letterSpacing:1,fontWeight:600}}>DECISIONES ABIERTAS</div>
-              <div style={{fontSize:26,fontFamily:DP,fontWeight:400,color:allVisible.length>0?C.bg:CL.gn,lineHeight:1,marginTop:4}}>{allVisible.length}</div>
+              <div style={{fontSize:26,fontFamily:DP,fontWeight:500,color:allVisible.length>0?C.bg:CL.gn,lineHeight:1,marginTop:4}}>{allVisible.length}</div>
             </div>
             <div style={{background:C.wh,border:"1px solid "+(highCount>0?C.rd:C.ln),borderRadius:8,padding:"14px 16px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600}}>PRIORITARIAS</div>
-              <div style={{fontSize:26,fontFamily:DP,fontWeight:400,color:highCount>0?C.rd:C.gr,lineHeight:1,marginTop:4}}>{highCount}</div>
+              <div style={{fontSize:26,fontFamily:DP,fontWeight:500,color:highCount>0?C.rd:C.gr,lineHeight:1,marginTop:4}}>{highCount}</div>
             </div>
             <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
               <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600}}>IMPACTO ESTIMADO</div>
-              <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:CL.gn,lineHeight:1,marginTop:6}}>{fmt(totalImpact)} €</div>
+              <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:CL.gn,lineHeight:1,marginTop:6}}>{fmt(totalImpact)} €</div>
             </div>
           </div>
 
@@ -10069,7 +10119,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               ].map(([label,val,sub,col],i) =>
                 <div key={i} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"14px 16px"}}>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600,textTransform:"uppercase"}}>{label}</div>
-                  <div style={{fontSize:22,fontFamily:DP,fontWeight:400,color:col,marginTop:6,lineHeight:1}}>{val}</div>
+                  <div style={{fontSize:22,fontFamily:DP,fontWeight:500,color:col,marginTop:6,lineHeight:1}}>{val}</div>
                   <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginTop:4}}>{sub}</div>
                 </div>
               )}
@@ -10115,13 +10165,13 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               {products.filter(p => !ed._costSearch || p.model.toLowerCase().includes(ed._costSearch.toLowerCase()) || p.color.toLowerCase().includes(ed._costSearch.toLowerCase()) || (p.sku||"").toLowerCase().includes(ed._costSearch.toLowerCase())).map((p,i) => {
                 const c = productCosts[p.id] || {supplier:0,freight:0,customs:0,packaging:0};
                 const tot = (c.supplier||0)+(c.freight||0)+(c.customs||0)+(c.packaging||0);
-                const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 22.90; // base wholesale ref
+                const sellPrice = p.col === "Acetato" ? (p.fixedPrice||0) : 21.90; // base wholesale ref
                 const margin = sellPrice > 0 && tot > 0 ? ((sellPrice-tot)/sellPrice*100) : null;
                 const upd = (field,val) => { const nc = {...c, [field]:parseFloat(val)||0}; setProductCosts(prev => ({...prev, [p.id]:nc})); };
                 const save = () => dbSaveProductCost(p.id, productCosts[p.id]||c);
                 return <div key={p.id} style={{display:"flex",alignItems:"center",gap:6,padding:"7px 14px",borderBottom:"1px solid "+C.bg2,background:i%2?C.bg:C.wh}}>
                   <div style={{flex:"1 1 140px",minWidth:100,display:"flex",alignItems:"center",gap:8}}>
-                    {p.imageUrl && <div style={{width:28,height:28,borderRadius:3,overflow:"hidden",background:C.wh,border:"1px solid "+C.ln,flexShrink:0}}><img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain"}} /></div>}
+                    {p.imageUrl && <div style={{width:28,height:28,borderRadius:3,overflow:"hidden",background:C.wh,border:"1px solid "+C.ln,flexShrink:0}}><img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain"}} /></div>}
                     <div style={{minWidth:0}}><div style={{fontSize:12,fontFamily:BD,fontWeight:600,color:C.dk,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.model}</div><div style={{fontSize:11,fontFamily:BD,color:C.gr}}>{p.color}</div></div>
                   </div>
                   {["supplier","freight","customs","packaging"].map((f,fi) => <input key={f} type="number" step="0.01" value={c[f]||""} onChange={e => upd(f,e.target.value)} onBlur={save} placeholder="0" style={{width:fi===0||fi===3?62:55,padding:"5px 4px",border:"1px solid "+C.ln,borderRadius:3,fontFamily:BD,fontSize:12,background:C.wh,color:C.dk,textAlign:"center",boxSizing:"border-box"}} />)}
@@ -10130,7 +10180,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 </div>;
               })}
             </div>
-            <div style={{fontSize:11,fontFamily:BD,color:C.gr2,marginTop:8,lineHeight:1.5}}>💡 Margen calculado sobre precio wholesale base (22,90 € Essential/Icons · precio fijo Acetato). Se guarda automáticamente al salir de cada casilla.</div>
+            <div style={{fontSize:11,fontFamily:BD,color:C.gr2,marginTop:8,lineHeight:1.5}}>💡 Margen calculado sobre precio wholesale base (21,90 € Essential/Icons · precio fijo Acetato). Se guarda automáticamente al salir de cada casilla.</div>
           </>}
 
           {/* CHANNEL COSTS */}
@@ -10204,18 +10254,18 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600,textTransform:"uppercase",marginBottom:10}}>🔄 Recompra</div>
-                <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:repeatRate>40?CL.gn:"#c47a00",lineHeight:1}}>{repeatRate.toFixed(0)}%</div>
+                <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:repeatRate>40?CL.gn:"#c47a00",lineHeight:1}}>{repeatRate.toFixed(0)}%</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:6,lineHeight:1.6}}>{repeaters} clientes repiten<br/>{oneShot} compraron una sola vez</div>
                 <div style={{fontSize:11,fontFamily:BD,color:repeatRate>40?CL.gn:"#c47a00",marginTop:8,padding:"6px 10px",background:(repeatRate>40?CL.gn:"#c47a00")+"12",borderRadius:4}}>{repeatRate>40?"✓ Buena retención":"⚠ Foco en retención: muchos one-shot"}</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600,textTransform:"uppercase",marginBottom:10}}>⚠️ Tasa de defectos</div>
-                <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:defectRate<3?CL.gn:C.rd,lineHeight:1}}>{defectRate.toFixed(1)}%</div>
+                <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:defectRate<3?CL.gn:C.rd,lineHeight:1}}>{defectRate.toFixed(1)}%</div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:6,lineHeight:1.6}}>{totalDefectUnits} uds defectuosas<br/>de {totalSoldUnits} vendidas (histórico)</div>
               </div>
               <div style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,padding:"16px 18px"}}>
                 <div style={{fontSize:11,fontFamily:BD,color:C.gr2,letterSpacing:1,fontWeight:600,textTransform:"uppercase",marginBottom:10}}>📈 Volumen mensual</div>
-                <div style={{fontSize:28,fontFamily:DP,fontWeight:400,color:C.dk,lineHeight:1}}>{monthlyVolume} <span style={{fontSize:14,color:C.gr}}>uds</span></div>
+                <div style={{fontSize:28,fontFamily:DP,fontWeight:500,color:C.dk,lineHeight:1}}>{monthlyVolume} <span style={{fontSize:14,color:C.gr}}>uds</span></div>
                 <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:6}}>{fmt(monthlyRevenue)} € en 30 días</div>
               </div>
             </div>
@@ -10288,7 +10338,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       {view === "e-dash" && <>
         {/* HEADER */}
         <div style={{padding:"min(28px, 5vw) min(20px, 4vw) min(20px, 4vw)",background:"linear-gradient(135deg,"+CL.dk+","+CL.dk+"dd)",color:CL.bg}}>
-          <div style={{fontSize:"min(24px, 5.5vw)",fontFamily:DP,fontWeight:400,marginBottom:4}}>Hola, {user.name} ✦</div>
+          <div style={{fontSize:"min(24px, 5.5vw)",fontFamily:DP,fontWeight:500,marginBottom:4}}>Hola, {user.name} ✦</div>
           <div style={{fontSize:12,fontFamily:BD,opacity:0.7}}>{new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}  ·  {t("employe")} Minuë</div>
         </div>
 
@@ -10424,7 +10474,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       {/* OLD e-dash (replaced) */}
       {false && view === "e-dash-OLD" && <>
         <div style={{padding:"min(24px, 4vw) min(16px, 3vw) 0"}}>
-          <div style={{fontSize:"min(22px, 5vw)",fontFamily:DP,fontWeight:400,marginBottom:4,color:C.dk}}>{t("bienvenida")}, {user.name} ✦</div>
+          <div style={{fontSize:"min(22px, 5vw)",fontFamily:DP,fontWeight:500,marginBottom:4,color:C.dk}}>{t("bienvenida")}, {user.name} ✦</div>
           <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginBottom:16}}>{t("employe")} Minuë</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(100px,1fr))",gap:8,marginBottom:20}}>
             {renderKPI(t("aExpedier"), String(orders.filter(o => o.status === "confirmed" || o.status === "preparing").length), C.yl, () => { setOrdSubTab("prep"); setView("a-ord"); })}
@@ -10926,7 +10976,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <div style={{padding:"6px 16px"}}>
               {products.filter(p => p.stock < 10).sort((a,b) => a.stock - b.stock).slice(0,6).map((p,i) => (
                 <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 0",borderBottom:"1px solid "+C.bg2}}>
-                  {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:30,height:30,objectFit:"contain",borderRadius:4}} /> : <span style={{width:30,height:30,background:C.bg,borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center",fontSize:7,color:C.ln}}>—</span>}
+                  {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:30,height:30,objectFit:"contain",borderRadius:4}} /> : <span style={{width:30,height:30,background:C.bg,borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center",fontSize:7,color:C.ln}}>—</span>}
                   <span style={{fontSize:12,fontFamily:BD,color:C.dk,flex:1,fontWeight:500}}>{p.model} <span style={{color:C.gr,fontWeight:400}}>{p.color}</span></span>
                   <span style={{fontSize:14,fontWeight:700,fontFamily:BD,color:p.stock<5?C.rd:C.yl,background:p.stock<5?C.rd+"10":C.yl+"10",padding:"2px 8px",borderRadius:10}}>{p.stock}</span>
                 </div>
@@ -11030,7 +11080,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 const p = products.find(x => x.model === model);
                 return (<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"7px 0",borderBottom:"1px solid "+C.bg2}}>
                   <span style={{fontSize:12,fontFamily:BD,color:C.gr2,fontWeight:700,minWidth:20}}>{i+1}.</span>
-                  {p?.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:28,height:28,objectFit:"contain",borderRadius:3}} /> : <span style={{width:28}} />}
+                  {p?.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:28,height:28,objectFit:"contain",borderRadius:3}} /> : <span style={{width:28}} />}
                   <span style={{fontSize:12,fontFamily:BD,color:C.dk,flex:1,fontWeight:500}}>{model}</span>
                   <span style={{fontSize:13,fontWeight:700,fontFamily:BD,color:C.gn}}>{qty} uds</span>
                 </div>);
@@ -11064,13 +11114,13 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         {[["Étui","packEtui"],["Display","packDisplay"],["Merchandising","packMerch"]].map(([type,key]) => {
           const items = packItems.filter(pk => pk.on && pk.type === type);
           return items.length > 0 ? <div key={type} style={{marginBottom:24}}>
-            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:500,marginBottom:12}}>{t(key)}</div>
+            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:600,marginBottom:12}}>{t(key)}</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(220px,1fr))",gap:12}}>
               {items.map((pk,i) => (
                 <div key={pk.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden"}}>
                   {pk.imageUrl ? <div style={{height:140,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                    <img loading="lazy" src={pk.imageUrl} alt="" style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} />
-                  </div> : <div style={{height:140,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:24,color:C.ln,letterSpacing:2}}>MINUË</div>}
+                    <img loading="lazy" src={thumb(pk.imageUrl)} alt="" style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} />
+                  </div> : <div style={{height:140,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:24,color:C.ln,letterSpacing:2,fontWeight:500}}>MINUË</div>}
                   <div style={{padding:"14px 16px"}}>
                     <div style={{fontSize:13,fontFamily:BD,color:C.dk,fontWeight:600}}>{(pk.name&&pk.name[lang])||pk.name?.fr||""}</div>
                     <div style={{fontSize:12,fontFamily:BD,color:C.gr,marginTop:6,lineHeight:1.5}}>{(pk.desc&&pk.desc[lang])||pk.desc?.fr||""}</div>
@@ -11086,13 +11136,13 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
         {[["Étui","packEtui"],["Display","packDisplay"],["Merchandising","packMerch"]].map(([type,key]) => {
           const items = packItems.filter(pk => pk.type === type);
           return items.length > 0 ? <div key={type} style={{marginBottom:24}}>
-            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:500,marginBottom:12}}>{t(key)}</div>
+            <div style={{fontSize:16,fontFamily:DP,color:C.dk,fontWeight:600,marginBottom:12}}>{t(key)}</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(220px,1fr))",gap:12}}>
               {items.map((pk,i) => (
                 <div key={pk.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden",opacity:pk.on?1:0.4,cursor:"pointer"}} onClick={() => { setModal("editPack"); setEd({...pk}); }}>
                   {pk.imageUrl ? <div style={{height:120,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                    <img loading="lazy" src={pk.imageUrl} alt="" style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} />
-                  </div> : <div style={{height:120,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:20,color:C.ln}}>MINUË</div>}
+                    <img loading="lazy" src={thumb(pk.imageUrl)} alt="" style={{width:"100%",height:"100%",objectFit:"contain",padding:6}} />
+                  </div> : <div style={{height:120,background:C.bg,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:DP,fontSize:20,color:C.ln,fontWeight:500}}>MINUË</div>}
                   <div style={{padding:"12px 14px"}}>
                     <div style={{fontSize:12,fontFamily:BD,color:C.dk,fontWeight:600}}>{(pk.name&&pk.name[lang])||pk.name?.fr||""}</div>
                     <div style={{fontSize:11,fontFamily:BD,color:C.gr,marginTop:4,lineHeight:1.4}}>{((pk.desc&&pk.desc[lang])||pk.desc?.fr||"").substring(0,80)}</div>
@@ -11136,7 +11186,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
             <button onClick={() => doTimeclock("out")} disabled={clockStatus!=="in"} style={{padding:"14px 32px",background:clockStatus!=="in"?"#18332f30":"#e74c3c",color:"#fff",border:"none",borderRadius:6,fontSize:13,fontFamily:BD,fontWeight:600,cursor:clockStatus!=="in"?"default":"pointer",opacity:clockStatus!=="in"?0.4:1}}>{t("ficharSalida")}</button>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:30}}>
-            {[["horasHoy",getHours(timeclock,user?.email,new Date(new Date().setHours(0,0,0,0)),new Date())],["horasSemana",getHours(timeclock,user?.email,new Date(new Date().setDate(new Date().getDate()-new Date().getDay()+1)),new Date())],["horasMes",getHours(timeclock,user?.email,new Date(new Date().getFullYear(),new Date().getMonth(),1),new Date())]].map(([k,v]) => <div key={k} style={{background:"#fff",border:"1px solid #18332f10",borderRadius:8,padding:14,textAlign:"center"}}><div style={{fontSize:22,fontWeight:300,fontFamily:DP}}>{v.toFixed(1)}h</div><div style={{fontSize:11,color:CL.dk+"60"}}>{t(k)}</div></div>)}
+            {[["horasHoy",getHours(timeclock,user?.email,new Date(new Date().setHours(0,0,0,0)),new Date())],["horasSemana",getHours(timeclock,user?.email,new Date(new Date().setDate(new Date().getDate()-new Date().getDay()+1)),new Date())],["horasMes",getHours(timeclock,user?.email,new Date(new Date().getFullYear(),new Date().getMonth(),1),new Date())]].map(([k,v]) => <div key={k} style={{background:"#fff",border:"1px solid #18332f10",borderRadius:8,padding:14,textAlign:"center"}}><div style={{fontSize:22,fontWeight:500,fontFamily:DP}}>{v.toFixed(1)}h</div><div style={{fontSize:11,color:CL.dk+"60"}}>{t(k)}</div></div>)}
           </div>
           <div style={{textAlign:"left"}}>
             <div style={{fontSize:13,fontWeight:600,marginBottom:10}}>{t("historialFichajes")}</div>
@@ -11184,7 +11234,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:10}}>
                   {recProducts.map(p => <div key={p.id} style={{background:C.wh,border:"1px solid "+C.ln,borderRadius:8,overflow:"hidden",position:"relative"}}>
                     <div style={{height:110,background:C.wh,display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden"}}>
-                      {p.imageUrl ? <img loading="lazy" src={p.imageUrl} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:20,color:C.ln,fontFamily:DP}}>MINUË</span>}
+                      {p.imageUrl ? <img loading="lazy" src={thumb(p.imageUrl)} style={{width:"100%",height:"100%",objectFit:"contain",padding:8}} /> : <span style={{fontSize:20,color:C.ln,fontFamily:DP,fontWeight:500}}>MINUË</span>}
                     </div>
                     <div style={{padding:"8px 12px",background:"#faf6f1"}}>
                       <div style={{fontSize:12,fontWeight:600,fontFamily:BD,color:C.dk}}>{p.model}</div>
@@ -11221,7 +11271,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
               </div>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr 1fr",gap:10,marginBottom:16}}>
-              {[["horasHoy",hToday.toFixed(1)+"h"],["horasSemana",hWeek.toFixed(1)+"h"],["horasMes",hMonth.toFixed(1)+"h"],["diasTrabajados",uniqueDays],["mediaHoras",uniqueDays>0?(hMonth/uniqueDays).toFixed(1)+"h":"—"]].map(([k,v]) => <div key={k} style={{textAlign:"center",padding:"10px 4px",background:"#18332f04",borderRadius:6}}><div style={{fontSize:18,fontWeight:300,fontFamily:DP}}>{v}</div><div style={{fontSize:11,color:CL.dk+"60",letterSpacing:0.3}}>{t(k)}</div></div>)}
+              {[["horasHoy",hToday.toFixed(1)+"h"],["horasSemana",hWeek.toFixed(1)+"h"],["horasMes",hMonth.toFixed(1)+"h"],["diasTrabajados",uniqueDays],["mediaHoras",uniqueDays>0?(hMonth/uniqueDays).toFixed(1)+"h":"—"]].map(([k,v]) => <div key={k} style={{textAlign:"center",padding:"10px 4px",background:"#18332f04",borderRadius:6}}><div style={{fontSize:18,fontWeight:500,fontFamily:DP}}>{v}</div><div style={{fontSize:11,color:CL.dk+"60",letterSpacing:0.3}}>{t(k)}</div></div>)}
             </div>
             <div style={{fontSize:12,fontWeight:600,marginBottom:8}}>{t("historialFichajes")}</div>
             <div style={{maxHeight:200,overflow:"auto"}}>
@@ -11239,7 +11289,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
       {/* ZOOM LIGHTBOX */}
       {zoomImg && <div onClick={() => setZoomImg(null)} style={{position:"fixed",inset:0,background:"rgba(24,51,47,0.92)",zIndex:500,display:"flex",alignItems:"center",justifyContent:"center",padding:20,cursor:"zoom-out"}}>
         <img src={zoomImg.url} alt={zoomImg.label} style={{maxWidth:"96%",maxHeight:"88%",objectFit:"contain"}} onClick={e => e.stopPropagation()} />
-        <div style={{position:"absolute",bottom:24,left:0,right:0,textAlign:"center",color:"#f8efe6",fontFamily:DP,fontSize:16,fontStyle:"italic"}}>{zoomImg.label}</div>
+        <div style={{position:"absolute",bottom:24,left:0,right:0,textAlign:"center",color:"#f8efe6",fontFamily:DP,fontSize:16,fontStyle:"italic",fontWeight:600}}>{zoomImg.label}</div>
         <button onClick={() => setZoomImg(null)} style={{position:"absolute",top:20,right:20,width:40,height:40,borderRadius:20,background:"rgba(248,239,230,0.15)",border:"none",color:"#f8efe6",fontSize:20,cursor:"pointer"}}>✕</button>
       </div>}
 
