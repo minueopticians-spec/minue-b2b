@@ -28,6 +28,7 @@ const applyDiscount = (subtotal, type, value) => {
 const LANG_DB = l => (["fr","es","en"].includes(l) ? l : "en");
 const withLangTag = (notes, l) => { const base = String(notes || "").replace(/\s*\[lang:[a-z]{2}\]/g, "").trim(); return ["fr","es","en"].includes(l) ? base : (base + "\n[lang:" + l + "]").trim(); };
 /* Recargo de equivalencia (ES): se guarda como [re] en las notas del cliente */
+const SHIP_FEE = 4.95; // gastos de envío para pedidos de menos de 20 uds
 const RE_RATE = 5.2;
 const hasRE = c => /\[re\]/.test(String((c && c.notes) || ""));
 const withRE = (notes, on) => { const base = String(notes || "").replace(/\s*\[re\]/g, "").trim(); return on ? (base + "\n[re]").trim() : base; };
@@ -2307,7 +2308,7 @@ export default function App() {
       date: new Date().toLocaleDateString("fr-FR"),
       items: cartCount, total: finalTotal,
       comm: user.role === "distributor" ? finalTotal * distCommRate / 100 : 0,
-      status: "confirmed", pay: "pending", shippingCost: cartCount >= 20 ? 0 : 0, track: "", carrier: "", trackUrl: "", notes: "", clientNotes: fullNotes, fundaPref, lines, preferredDate, payMethod: cartPayMethod||""
+      status: "confirmed", pay: "pending", shippingCost: cartCount >= 20 ? 0 : SHIP_FEE, track: "", carrier: "", trackUrl: "", notes: "", clientNotes: fullNotes, fundaPref, lines, preferredDate, payMethod: cartPayMethod||""
     };
     setOrders(p => [newOrder, ...p]);
     dbSaveOrder(newOrder, lines);
@@ -6840,6 +6841,7 @@ Devuelve SOLO ese bloque, sin texto adicional.`;
                 <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{fontFamily:BD,fontSize:12,color:C.dk,fontWeight:600}}>{t("totalHT")}</span><span style={{fontFamily:BD,fontSize:13,fontWeight:600}}>{fmt(cartTotal)} €</span></div>
                 {earlyPay && <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{fontFamily:BD,fontSize:12,color:C.gn}}>{t("prontoPago")}</span><span style={{fontFamily:BD,fontSize:12,color:C.gn}}>-{fmt(earlyPaySaving)} €</span></div>}
                 {cartCount >= 20 && <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{fontFamily:BD,fontSize:12,color:C.gn}}>{t("envoi")}</span><span style={{fontFamily:BD,fontSize:12,color:C.gn,fontWeight:600}}>{t("gratuit")}</span></div>}
+                {cartCount > 0 && cartCount < 20 && <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{fontFamily:BD,fontSize:12,color:C.gr}}>{t("fraisEnvoi")}</span><span style={{fontFamily:BD,fontSize:12}}>+{fmt(SHIP_FEE)} €</span></div>}
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",padding:"12px 0",flexWrap:"wrap",gap:10}}>
                   <div>
                     <div style={{fontSize:11,color:C.gr,fontFamily:BD}}>{t("totalHT")}</div>
